@@ -30,8 +30,14 @@ public class IntakeControl {
     }
 
     public void update() {
+        update(null);
+    }
+
+    /** Runs the final feeding interlock after intake decisions, before actuator writes. */
+    public void update(Runnable beforeActuators) {
         autoIntakeTransferControl.update();
         autoIntakeTransferLogic.update();
+        if (beforeActuators != null) beforeActuators.run();
         intakeMotorControl.update();
         ledControl.update();
         ledLogic.update();

@@ -26,7 +26,7 @@ public class TurretAlignment extends LinearOpMode {
 
         while (opModeIsActive()) {
             // 0.5 is the 'center' or 'forward' position defined in TurretServoControl
-            dependencies.servoControl.setTurretServosPos(0.5);
+            dependencies.servoControl.setTurretServosPos(0.5, true);
             
             telemetry.addLine("Turret is LOCKED at 0.5 (Forward)");
             telemetry.addLine("You can now safely mount the gears in the center position.");

@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Main;
 
-import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -13,38 +12,28 @@ import org.firstinspires.ftc.teamcode.HardwareInterface.Motor.MotorConstants;
 public class GeneralAutonomous extends LinearOpMode {
 
     AutonomousDependencies dependencies;
-    private Follower follower;
     private AutonomousControl autonomousControl;
 
     @Override
     public void runOpMode() {
-
-        initialise();
-
-//        Dependencies dependencies = new Dependencies(hardwareMap, gamepad1, gamepad2, telemetry);
-//
-//        dependencies.sensorControl.initPinpoint();
-//        dependencies.sensorControl.initBallCamera(hardwareMap);
-
-        while (!isStarted() && !isStopRequested()) {
-            updateAutonData();
-        }
-
-        begin();
-
-        if (isStopRequested()) return;
-
-        dependencies.shooterLogger.start("GeneralAutonomous");
-
-        LoopTimer loopTimer = new LoopTimer(10);
-        long lastTelemetryMs = 0;
-
         try {
+            if (!initialise()) return;
+
+            while (!isStarted() && !isStopRequested()) {
+                updateAutonData();
+            }
+            if (isStopRequested()) return;
+
+            boolean previousTriangle = gamepad1.triangle;
+            begin();
+            dependencies.shooterLogger.start("GeneralAutonomous");
+
+            LoopTimer loopTimer = new LoopTimer(10);
+            long lastTelemetryMs = 0;
             while (opModeIsActive()) {
                 long startNs = System.nanoTime();
 
                 autonomousControl.runAutonomous();
-                follower.update();
 
                 // Shooter telemetry (autonomous is single-threaded, so sample here).
                 dependencies.shooterLogger.sample();
@@ -59,17 +48,24 @@ public class GeneralAutonomous extends LinearOpMode {
                     lastTelemetryMs = nowMs;
                 }
 
-                if (gamepad1.triangle)
+                boolean trianglePressed = gamepad1.triangle;
+                if ((trianglePressed && !previousTriangle) || autonomousControl.isFinished())
                     break;
+                previousTriangle = trianglePressed;
             }
         } finally {
-            dependencies.shooterLogger.stop();
+            try {
+                if (autonomousControl != null) autonomousControl.stopAutonomous();
+            } finally {
+                if (dependencies != null) dependencies.shooterLogger.stop();
+            }
         }
     }
 
-    private void initialise() {
-        //noinspection unused
-        SelectStartVariables selectStartVariables = new SelectStartVariables(gamepad1, telemetry);
+    private boolean initialise() {
+        SelectStartVariables selectStartVariables = new SelectStartVariables(gamepad1, telemetry,
+                () -> !isStopRequested() && !isStarted());
+        if (!selectStartVariables.isSelectionComplete()) return false;
 
         //Needs to be set to false for SensorControl initialisation through AutonomousDependencies
         GlobalVariables.wasAutonomous = false;
@@ -78,16 +74,13 @@ public class GeneralAutonomous extends LinearOpMode {
 
         dependencies = new AutonomousDependencies(hardwareMap, gamepad1,gamepad2, telemetry);
 
-        follower = dependencies.follower;
         autonomousControl = dependencies.autonomousControl;
 
-        dependencies.servoControl.setServoStartPos();
+        return true;
     }
 
     private void updateAutonData() {
-        telemetry.addData("Auton:", GlobalVariables.autonomousMode);
         telemetry.addData("Alliance:", GlobalVariables.alliance);
-        telemetry.addData("Gates:", GlobalVariables.gateTotal);
 
         telemetry.addLine(" ");
         dependencies.sensorControl.updateLocalizer();
@@ -102,9 +95,5 @@ public class GeneralAutonomous extends LinearOpMode {
 
     private void begin() {
         autonomousControl.startAutonomous();
-
-        //Update variable that autonomous happened for the driver oriented rotation after it
-        GlobalVariables.lastPose = follower.getPose();
-        GlobalVariables.wasAutonomous = true;
     }
 }

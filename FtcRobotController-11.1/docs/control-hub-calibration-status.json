@@ -1,0 +1,117 @@
+{
+  "inspection_utc": "2026-11-16T17:54:49.539580+00:00",
+  "calibration_apk_installed": true,
+  "registered_opmode": "Turret Camera Calibration",
+  "calibration_opmode_started": true,
+  "control_hub_os": "1.1.6",
+  "camera_usb_ethernet_interface_present": true,
+  "camera_frames_received": true,
+  "next_physical_check": "Shooting calibration deferred at the operator request: collect successful distance/RPM/flight-time samples, then validate full turret response and motion before enabling automatic firing.",
+  "calibration_confirmed": false,
+  "evidence_file": "control-hub-usb-diagnostic.txt",
+  "user_confirmed_camera_connection": "Blue USB 3.0 host port; green status light active",
+  "registered_camera_interface_status": "Present: eth0 at Hub address 172.29.0.24; camera HTTP results and SDK frames received.",
+  "camera_interface": "eth0, Hub address 172.29.0.24/24",
+  "camera_http_endpoint": "http://172.29.0.1:5807/results",
+  "pipeline_index": 3,
+  "observed_tag_ids": [
+    34,
+    35,
+    36,
+    37
+  ],
+  "initial_usb_error": "Device not accepting address, error -71; unable to enumerate USB device on port 1",
+  "connection_recovery": "USB Ethernet appeared with the same cable. Initial enumeration failure is historical; exact cause was not isolated.",
+  "pipeline_recovery": "Camera restarted on pipeline 0; an HTTP POST /pipeline-switch?index=3 through the Hub returned 200 and subsequent frames reported pipeline 3.",
+  "matched_sdk_raw_frames": 31,
+  "maximum_sdk_raw_range_difference_cm": 4.8923821452717675e-05,
+  "maximum_sdk_raw_height_difference_cm": 4.7181724298184236e-05,
+  "current_preview_status": "Opening pose prior installed; aim test passed. Diagnostic previews never authorize shots.",
+  "physical_camera_pitch_deg": 45.0,
+  "physical_pitch_method": "Operator phone-level measurement; independently reported twice after the pan diagnostic suggested roughly 43 degrees.",
+  "camera_optical_roll_deg_configured": 0.0,
+  "optical_roll_status": "Pan diagnostic suggests about 2 degrees clockwise; independent check pending, so it has not been applied.",
+  "current_test_build_features": [
+    "45-degree physical camera pitch",
+    "optical roll transform support",
+    "row-centre movement reference fitted from three or more tag centres and official spacing",
+    "bounded gap tolerance for brief tag loss",
+    "292-degree effective local servo scale; existing startup and stop positions preserved",
+    "status CSV heartbeat with frame capture timestamps",
+    "upward CELL orientation prior rejects ambiguous mirrored poses",
+    "0.8-second delay between bounded diagnostic aiming corrections"
+  ],
+  "pan_diagnostic_report": "camera-pan-fit.json",
+  "turret_angle_mapping_report": "turret-pan-mapping.json",
+  "turret_angle_mapping_applied": {
+    "effective_servo_travel_deg": 292.0,
+    "servo_to_turret_ratio": 1.5384615384615385,
+    "sampled_servo_range": [
+      0.490688,
+      0.546562
+    ],
+    "physical_zero_and_full_range_verified": false,
+    "previous_servo_home_and_limits_preserved": true
+  },
+  "operator_confirmed_aim_test": "From a deliberate right offset, held-RB vision test returned toward the goal and displayed within 1 degree.",
+  "aim_test_camera_corrections": 11,
+  "aim_test_last_corrections": [
+    {
+      "camera_timestamp": "3241402.233826",
+      "bearing_deg": "0.7467",
+      "servo": "0.520851",
+      "preview_status": "Unconfirmed preview only; no shot permission"
+    },
+    {
+      "camera_timestamp": "3242233.888622",
+      "bearing_deg": "0.7338",
+      "servo": "0.520851",
+      "preview_status": "Unconfirmed preview only; no shot permission"
+    },
+    {
+      "camera_timestamp": "3243048.178418",
+      "bearing_deg": "0.7025",
+      "servo": "0.520851",
+      "preview_status": "Unconfirmed preview only; no shot permission"
+    },
+    {
+      "camera_timestamp": "3243865.559732",
+      "bearing_deg": "0.6066",
+      "servo": "0.520851",
+      "preview_status": "Unconfirmed preview only; no shot permission"
+    },
+    {
+      "camera_timestamp": "3244674.930213",
+      "bearing_deg": "0.7258",
+      "servo": "0.520851",
+      "preview_status": "Unconfirmed preview only; no shot permission"
+    }
+  ],
+  "upward_cell_orientation_filter": "Physical CELL orientation prior rejects the mirrored planar AprilTag pose. Existing shot confirmation remains false.",
+  "local_response_report": "turret-response-measurements.json",
+  "remaining_measurements": [
+    "Successful stationary shots at a second measured distance with official FTC game balls and observed motor RPM",
+    "Release-to-goal flight timing at the second distance; the first 90 cm row uses a provisional 0.52 s from the 240 fps video review",
+    "Range/aim-point reference and release offset verification",
+    "Full-range loaded turret response and continuous motion validation before production confirmation"
+  ],
+  "automatic_firing_enabled": false,
+  "initial_failed_direct_results_request": {
+    "origin": "Control Hub adb shell",
+    "url": "http://172.29.0.1:5807/results",
+    "result": "Network is unreachable",
+    "exit_status": 1
+  },
+  "direct_results_request": {
+    "origin": "Control Hub adb shell",
+    "url": "http://172.29.0.1:5807/results",
+    "http_status": 200,
+    "pipeline_index": 3,
+    "observed_tag_ids": [
+      34,
+      35,
+      36,
+      37
+    ]
+  }
+}

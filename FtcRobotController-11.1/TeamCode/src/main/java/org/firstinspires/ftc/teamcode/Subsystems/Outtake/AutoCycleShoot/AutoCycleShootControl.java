@@ -10,25 +10,23 @@ import org.firstinspires.ftc.teamcode.Subsystems.Intake.LockServo.LockServoState
 import org.firstinspires.ftc.teamcode.Subsystems.Intake.TransferMotor.TransferMotorStates;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeConstants;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeStates;
+import org.firstinspires.ftc.teamcode.Subsystems.Outtake.AutomaticShoot.AutomaticShootController;
 
 public class AutoCycleShootControl {
     private final MotorControl motorControl;
+    private final AutomaticShootController automaticShoot;
     private AutoCycleShootStates prevAutoCycleShootState = AutoCycleShootStates.idle;
 
     private static final double FAR_MIN_OUTTAKE_VELOCITY = 1900.0;
 
-    /** Mean velocity when first armed near target — the pre-1st-ball RPM baseline. */
+    /** Measured speed when armed, capped at the active velocity target. */
     private double armedVelocityTicks = Double.NaN;
 
-    /** True after flywheel has dipped from the armed level (first ball through). */
-    private boolean firstDropSeen = false;
+    /** Target used to arm the gate, so a speed change cannot retain an old baseline. */
+    private double armedTargetTicks = Double.NaN;
 
-    /**
-     * True once velocity has returned to pre-1st-ball (armed − margin) after that
-     * first drop. Until then feed stays open so ball 2 can still go; afterward
-     * further feed waits for nearly the same pre-1st RPM (3rd-ball protect).
-     */
-    private boolean recoveredToPreFirst = false;
+    /** Holds feeding after each speed drop until the wheel crosses the resume threshold. */
+    private boolean waitingForRecovery = false;
 
     /** True while turnTransfer is holding the queue for flywheel recovery. */
     private static volatile boolean holdingForRecovery = false;
@@ -37,7 +35,12 @@ public class AutoCycleShootControl {
     private double unlockCommandedSec = Double.NaN;
 
     public AutoCycleShootControl(MotorControl motorControl) {
+        this(motorControl, null);
+    }
+
+    public AutoCycleShootControl(MotorControl motorControl, AutomaticShootController automaticShoot) {
         this.motorControl = motorControl;
+        this.automaticShoot = automaticShoot;
     }
 
     /** Used by {@link AutoCycleShootLogic} so pause time doesn't end the shot. */
@@ -88,7 +91,11 @@ public class AutoCycleShootControl {
                     IntakeStates.setIntakeMotorState(IntakeMotorStates.forward);
                     IntakeStates.setTransferMotorState(TransferMotorStates.forward);
                 } else {
-                    // Only after the post-1st recovery gate (or brief spin-up arm wait).
+                    if (automaticShoot != null && automaticShoot.isAutomaticMode()) {
+                        IntakeStates.setLockServoState(LockServoStates.lock);
+                        unlockCommandedSec = Double.NaN;
+                    }
+                    // Wait for spin-up or recovery after a flywheel speed drop.
                     holdingForRecovery = true;
                     IntakeStates.setIntakeMotorState(IntakeMotorStates.idle);
                     IntakeStates.setTransferMotorState(TransferMotorStates.idle);
@@ -116,8 +123,8 @@ public class AutoCycleShootControl {
 
     private void resetFeedGate() {
         armedVelocityTicks = Double.NaN;
-        firstDropSeen = false;
-        recoveredToPreFirst = false;
+        armedTargetTicks = Double.NaN;
+        waitingForRecovery = false;
         holdingForRecovery = false;
         unlockCommandedSec = Double.NaN;
     }
@@ -126,69 +133,66 @@ public class AutoCycleShootControl {
         return System.currentTimeMillis() / 1000.0;
     }
 
-    /**
-     * TeleOp feed gate (pre-1st-ball resume):
-     * <ul>
-     *   <li>Spin-up: wait until armed (near target, or settled cruise ≥ settle frac).</li>
-     *   <li>Through first drop / before full pre-1st recovery: keep feeding (1–2 balls).</li>
-     *   <li>After that recovery: only feed when velocity is back to armed − margin
-     *       (nearly pre-1st-ball RPM) so the 3rd ball does not stack onto a dead wheel.</li>
-     * </ul>
-     */
+    /** Arms at the configured target fraction and waits for recovery after every speed drop. */
     private boolean canFeedBall() {
+        if (automaticShoot != null && automaticShoot.isAutomaticMode()) {
+            return automaticShoot.isFeedPermitted();
+        }
         double v1 = motorControl.getMotorVelocity(MotorConstants.outtake1);
         double v2 = motorControl.getMotorVelocity(MotorConstants.outtake2);
-        double velocity = (v1 + v2) / 2.0;
+        if (!Double.isFinite(v1) || !Double.isFinite(v2)) return false;
 
         if (GlobalVariables.isAutonomous && GlobalVariables.far) {
-            return velocity > FAR_MIN_OUTTAKE_VELOCITY;
+            double target = motorControl.getLastCommandedVelocity(MotorConstants.outtake1);
+            if (!Double.isFinite(target) || target <= 0) return false;
+            // Lower autonomous targets must not wait for a fixed speed above their target.
+            double minimumVelocity = target < FAR_MIN_OUTTAKE_VELOCITY
+                    ? target * OuttakeConstants.feedArmSettleFrac : FAR_MIN_OUTTAKE_VELOCITY;
+            return (v1 + v2) / 2.0 > minimumVelocity;
         }
-
-        updateFeedGate(velocity);
-
-        if (Double.isNaN(armedVelocityTicks)) {
-            return false;
-        }
-
-        // Open until we've fully recovered once to pre-1st after the first drop.
-        if (!recoveredToPreFirst) {
-            return true;
-        }
-
-        return velocity >= armedVelocityTicks - OuttakeConstants.feedResumeMarginTicks;
-    }
-
-    private void updateFeedGate(double velocity) {
-        maybeArm(velocity);
-        if (Double.isNaN(armedVelocityTicks)) return;
-
-        if (!firstDropSeen
-                && velocity <= armedVelocityTicks - OuttakeConstants.feedFirstDropTicks) {
-            firstDropSeen = true;
-        }
-
-        if (firstDropSeen
-                && !recoveredToPreFirst
-                && velocity >= armedVelocityTicks - OuttakeConstants.feedResumeMarginTicks) {
-            recoveredToPreFirst = true;
-        }
-    }
-
-    private void maybeArm(double velocity) {
-        if (!Double.isNaN(armedVelocityTicks)) return;
 
         double target = motorControl.getLastCommandedVelocity(MotorConstants.outtake1);
-        if (Double.isNaN(target) || target <= 0) {
-            // Bang-bang power mode reports NaN for last commanded velocity — use UI target.
+        if (Double.isNaN(target)) {
+            // Power control has no velocity command; retain its configured speed fallback.
             target = GlobalVariables.outtakeTargetSpeed;
         }
-        if (target <= 0) return;
+        if (!Double.isFinite(target) || target <= 0) {
+            armedVelocityTicks = Double.NaN;
+            armedTargetTicks = Double.NaN;
+            waitingForRecovery = false;
+            return false;
+        }
+        if (target != armedTargetTicks) {
+            armedVelocityTicks = Double.NaN;
+            waitingForRecovery = false;
+            armedTargetTicks = target;
+        }
 
-        // Prefer near-target arm; fall back to settled cruise so an unreachable
-        // commanded target (3600 cmd / ~3400 cruise) cannot block feed forever.
+        double velocity = Math.min(v1, v2);
+        updateFeedGate(velocity, target);
+        return !Double.isNaN(armedVelocityTicks) && !waitingForRecovery;
+    }
+
+    private void updateFeedGate(double velocity, double target) {
+        maybeArm(velocity, target);
+        if (Double.isNaN(armedVelocityTicks)) return;
+
+        if (waitingForRecovery) {
+            if (velocity >= armedVelocityTicks - OuttakeConstants.feedResumeMarginTicks) {
+                waitingForRecovery = false;
+            }
+        } else if (velocity <= armedVelocityTicks - OuttakeConstants.feedFirstDropTicks) {
+            waitingForRecovery = true;
+        }
+    }
+
+    private void maybeArm(double velocity, double target) {
+        if (!Double.isNaN(armedVelocityTicks)) return;
+
+        // Keep the existing arming fractions and exclude overshoot from the recovery baseline.
         if (velocity >= target * OuttakeConstants.feedArmTargetFrac
                 || velocity >= target * OuttakeConstants.feedArmSettleFrac) {
-            armedVelocityTicks = velocity;
+            armedVelocityTicks = Math.min(velocity, target);
         }
     }
 }

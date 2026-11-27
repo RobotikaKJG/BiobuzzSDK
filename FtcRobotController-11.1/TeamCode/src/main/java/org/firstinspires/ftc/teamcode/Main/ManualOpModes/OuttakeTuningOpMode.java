@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import org.firstinspires.ftc.teamcode.HardwareInterface.Gamepad.GamepadIndexValues;
 import org.firstinspires.ftc.teamcode.HardwareInterface.Motor.MotorConstants;
 import org.firstinspires.ftc.teamcode.Main.Dependencies;
+import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeConstants;
 
 @Config
 @TeleOp(name = "Outtake PIDF Tuner", group = "Tuning")
@@ -20,7 +21,7 @@ public class OuttakeTuningOpMode extends LinearOpMode {
     public static double I = 0;
     public static double D = 0;
     public static double F = 12.8;
-    public static double targetRPM = 1900;
+    public static boolean outtakeEnabled = true;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -33,7 +34,8 @@ public class OuttakeTuningOpMode extends LinearOpMode {
 
 
         telemetry.addLine("Use Gamepad 1 to tune values:");
-        telemetry.addLine("DPAD UP/DOWN: Target RPM (Hold)");
+        telemetry.addLine("DPAD UP/DOWN: Outtake ON/OFF");
+        telemetry.addData("Fixed outtake RPM", OuttakeConstants.outtakeRpm);
         telemetry.addLine("Cross(A)/Circle(B): P coefficient (Click)");
         telemetry.addLine("Square(X)/Triangle(Y): I coefficient (Click)");
         telemetry.addLine("LB/RB: D coefficient (Click)");
@@ -61,9 +63,8 @@ public class OuttakeTuningOpMode extends LinearOpMode {
                 dependencies.motorControl.setMotors(MotorConstants.intake);
             }
 
-            // Tune Target RPM
-            if (dependencies.edgeDetection.rising(GamepadIndexValues.dpadUp)) targetRPM = 1900;
-            if (dependencies.edgeDetection.rising(GamepadIndexValues.dpadDown)) targetRPM = 0;
+            if (dependencies.edgeDetection.rising(GamepadIndexValues.dpadUp)) outtakeEnabled = true;
+            if (dependencies.edgeDetection.rising(GamepadIndexValues.dpadDown)) outtakeEnabled = false;
 
             // Tune P
             if (dependencies.edgeDetection.rising(GamepadIndexValues.cross)) P += 1;
@@ -82,7 +83,9 @@ public class OuttakeTuningOpMode extends LinearOpMode {
             if (dependencies.edgeDetection.rising(GamepadIndexValues.rightTrigger)) F += 0.05;
 
             PIDFCoefficients pidf = new PIDFCoefficients(P, I, D, F);
-            dependencies.motorControl.setMotorRPM(MotorConstants.outtake, targetRPM, pidf);
+            double targetRPM = outtakeEnabled ? OuttakeConstants.outtakeRpm : 0.0;
+            double targetVelocity = targetRPM * MotorConstants.OUTTAKE_TICKS_PER_REVOLUTION / 60.0;
+            dependencies.motorControl.setMotorRPM(MotorConstants.outtake, targetVelocity, pidf);
 //            dependencies.motorControl.setMotorSpeed(MotorConstants.outtake, 0.5);
             double currentVelocity = dependencies.motorControl.getMotorVelocity(MotorConstants.outtake);
 //            if (currentVelocity < 1900) {
@@ -91,7 +94,8 @@ public class OuttakeTuningOpMode extends LinearOpMode {
 //            dependencies.motorControl.setMotors(MotorConstants.outtake);
 
             TelemetryPacket packet = new TelemetryPacket();
-            packet.put("Target Velocity", targetRPM);
+            packet.put("Target Velocity", targetVelocity);
+            packet.put("Target RPM", targetRPM);
             packet.put("Actual Velocity", currentVelocity);
             packet.put("P", P);
             packet.put("I", I);
@@ -101,7 +105,7 @@ public class OuttakeTuningOpMode extends LinearOpMode {
 
 
             telemetry.addData("Actual Velocity", currentVelocity);
-            telemetry.addData("DPAD UP/DOWN: Target RPM", targetRPM);
+            telemetry.addData("Target RPM (Up ON / Down OFF)", targetRPM);
             telemetry.addData("Cross(A)/Circle(B): P", P);
             telemetry.addData("Square(X)/Triangle(Y): I", I);
             telemetry.addData("LB/RB: D", D);

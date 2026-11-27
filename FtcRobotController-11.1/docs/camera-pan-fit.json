@@ -1,0 +1,144 @@
+{
+  "usable": false,
+  "reasons": [
+    "Hierarchical bootstrap pitch uncertainty exceeds 5 degrees."
+  ],
+  "pitch_deg_diagnostic": 43.61290646780499,
+  "roll_deg_diagnostic": 2.1424666744274594,
+  "row_direction_pitch_deg_diagnostic": 43.03255519901618,
+  "row_direction_roll_deg_diagnostic": 1.7652623082964423,
+  "row_direction_up_normal_camera_xyz": [
+    -0.02251723847312885,
+    -0.7306191738032854,
+    0.6824138017673363
+  ],
+  "normal_crosscheck_disagreement_deg": 0.6419575304793794,
+  "row_direction_bootstrap_95_percent_pitch_interval_deg": [
+    42.350595929118334,
+    43.66023160372301
+  ],
+  "row_direction_bootstrap_95_percent_roll_interval_deg": [
+    1.6153272810360122,
+    1.9094636184580187
+  ],
+  "up_normal_camera_xyz": [
+    -0.027066910884390893,
+    -0.7235103823261821,
+    0.6897826534506346
+  ],
+  "tag_row_height_above_lens_m": 0.9972363483561506,
+  "plane_rms_m": 0.002951314805397084,
+  "maximum_row_direction_change_deg": 25.562257868493738,
+  "second_axis_standard_deviation_m": 0.022469372400847946,
+  "second_to_first_singular_ratio": 0.09906180156137674,
+  "median_point_inliers": 24,
+  "median_point_count": 24,
+  "fresh_frames_per_position": {
+    "left5": 60,
+    "left15": 60,
+    "right15": 60,
+    "right10": 60,
+    "left10": 60,
+    "centre": 60
+  },
+  "bootstrap_95_percent_pitch_interval_deg": [
+    43.02086926227166,
+    44.24906737414629
+  ],
+  "bootstrap_95_percent_roll_interval_deg": [
+    2.056255705590824,
+    2.2328280222192283
+  ],
+  "hierarchical_bootstrap_95_percent_pitch_interval_deg": [
+    36.26079022644374,
+    45.918053977505586
+  ],
+  "hierarchical_bootstrap_95_percent_roll_interval_deg": [
+    1.826385964845936,
+    3.435907888238097
+  ],
+  "hierarchical_valid_resamples": 500,
+  "hierarchical_insufficient_coverage_resamples": 80,
+  "hierarchical_well_covered_pitch_interval_deg_explanatory_only": [
+    41.79548945630009,
+    45.918053977505586
+  ],
+  "requested_bootstrap_resamples": 500,
+  "frame_block_length": 5,
+  "leave_one_position_out": [
+    {
+      "omitted_position": "left5",
+      "pitch_deg": 43.6821815393336,
+      "roll_deg": 2.1426822214798595
+    },
+    {
+      "omitted_position": "left15",
+      "pitch_deg": 43.53679651747293,
+      "roll_deg": 2.0329861304944936
+    },
+    {
+      "omitted_position": "right15",
+      "pitch_deg": 43.18627950739375,
+      "roll_deg": 2.281714758446666
+    },
+    {
+      "omitted_position": "right10",
+      "pitch_deg": 42.7605312411953,
+      "roll_deg": 2.1895316934481084
+    },
+    {
+      "omitted_position": "left10",
+      "pitch_deg": 43.988245693640074,
+      "roll_deg": 2.1550791639516573
+    },
+    {
+      "omitted_position": "centre",
+      "pitch_deg": 43.81774116154926,
+      "roll_deg": 2.09093679684798
+    }
+  ],
+  "limits": [
+    "Assumes fixed camera pitch/roll, a vertical turret axis, stationary robot and goal, and equal-height tag centres above the lens.",
+    "Stratified bootstrap resamples full frames in contiguous five-frame blocks within each pan. Hierarchical bootstrap also resamples positions, excluding single-position degeneracies. Pose resampling can lose angular coverage; its full interval remains part of the usability check. The coverage-filtered interval is explanatory only. Both can understate systematic camera/pose errors.",
+    "The row-direction fit removes per-position translation and uniform scale. Its pitch/roll can still suffer systematic per-tag depth error; the reported row height requires calibrated distance scale.",
+    "The usability thresholds are diagnostic collection criteria. No automatic calibration confirmation or configuration change is performed."
+  ],
+  "input_recordings": [
+    {
+      "position": "left5",
+      "path": "docs/calibration/camera-pan/left5.jsonl",
+      "sha256": "385fb032810a19a1a5e1a358379aace9589c228c461ca1b4b77ecf4a3d16e553",
+      "byte_count": 35980
+    },
+    {
+      "position": "left15",
+      "path": "docs/calibration/camera-pan/left15.jsonl",
+      "sha256": "fa97778130396f6f061b24e0fa784dc1699010a8a29818ac333c59308cd1f9a3",
+      "byte_count": 36136
+    },
+    {
+      "position": "right15",
+      "path": "docs/calibration/camera-pan/right15.jsonl",
+      "sha256": "9b1198ca38969598f99d5c81834f776d189c6ce28581b04ae2db996747d18cb8",
+      "byte_count": 35964
+    },
+    {
+      "position": "right10",
+      "path": "docs/calibration/camera-pan/right10.jsonl",
+      "sha256": "288abc627d840ef2a44dccaf46ef42bc5768ff20440787bb9e03aad61b598944",
+      "byte_count": 36307
+    },
+    {
+      "position": "left10",
+      "path": "docs/calibration/camera-pan/left10.jsonl",
+      "sha256": "2fa27231f09372095d9d25f02446b192e27593fd5dad9364c7221f70453add14",
+      "byte_count": 35876
+    },
+    {
+      "position": "centre",
+      "path": "docs/calibration/camera-pan/centre.jsonl",
+      "sha256": "c19e9ac992ab5d24838382196e47e1729c26e22a1b683c871c0c4e2086ecd981",
+      "byte_count": 36381
+    }
+  ]
+}

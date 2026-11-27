@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Intake.IntakeControl;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake.IntakeStates;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeControl;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeStates;
+import org.firstinspires.ftc.teamcode.Subsystems.Outtake.AutomaticShoot.AutomaticShootController;
 
 /**
  * Body of the CONTROL loop (runs on {@link ControlThread}). Handles every
@@ -38,12 +39,16 @@ public class IterativeController {
     private final ButtonControl buttonControl;
     private final OuttakeControl outtakeControl;
     private final IntakeControl intakeControl;
-    private final SensorControl sensorControl;
     private final ShooterLogger shooterLogger;
+    private final AutomaticShootController automaticShoot;
+    private final Runnable feedInterlock;
     private GoBildaIndicator.Color lastColor = null;
-    private boolean isLimelightRecalibrating = false;
 
     public IterativeController(Dependencies dependencies) {
+        this(dependencies, false);
+    }
+
+    public IterativeController(Dependencies dependencies, boolean automaticShooting) {
         gamepad1 = dependencies.gamepad1;
         gamepad2 = dependencies.gamepad2;
         edgeDetection = dependencies.edgeDetection;
@@ -55,14 +60,16 @@ public class IterativeController {
         buttonControl = dependencies.createSubsystemControl();
         outtakeControl = dependencies.createOuttakeControl();
         intakeControl = dependencies.createIntakeControl();
-        sensorControl = dependencies.sensorControl;
         shooterLogger = dependencies.shooterLogger;
+        automaticShoot = dependencies.automaticShootController;
+        feedInterlock = automaticShoot::enforceFeedInterlock;
 
-        sensorControl.initLimelight(0);
+        dependencies.sensorControl.initLimelight(SensorControl.GOAL_CALIBRATION_PIPELINE);
 
         IntakeStates.setInitialStates();
         OuttakeStates.setInitialStates();
         ButtonStates.setInitialStates();
+        automaticShoot.reset(automaticShooting);
     }
 
     public void TeleOp() {
@@ -71,19 +78,25 @@ public class IterativeController {
         if (edgeDetection.rising(GamepadIndexValues.rightStickButton))
             GlobalVariables.far = !GlobalVariables.far;
 
-        if (edgeDetection.rising(GamepadIndexValues.dpadLeft)) {
-            isLimelightRecalibrating = true;
-        }
-
-        if (isLimelightRecalibrating) {
-            if (sensorControl.resetLocalizerWithLimelight()) {
-                isLimelightRecalibrating = false;
+        if (automaticShoot.isAutomaticMode()) {
+            if (edgeDetection.rising(GamepadIndexValues.share)) {
+                automaticShoot.setArmed(!automaticShoot.isArmed());
+            }
+            if (edgeDetection.rising(GamepadIndexValues.leftBumper)
+                    || edgeDetection.rising(GamepadIndexValues.leftTrigger)
+                    || edgeDetection.rising(GamepadIndexValues.dpadUp)) {
+                automaticShoot.setArmed(false);
             }
         }
-
-        buttonControl.update();
-        intakeControl.update();
-        outtakeControl.update();
+        buttonControl.update(automaticShoot.isAutomaticMode());
+        if (automaticShoot.isAutomaticMode()) {
+            automaticShoot.update();
+            outtakeControl.update();
+            intakeControl.update(feedInterlock);
+        } else {
+            intakeControl.update();
+            outtakeControl.update();
+        }
 
         // Drive motors (0..3) are written by the drive loop; write everything else here.
         motorControl.setMotors(MotorConstants.notDrive);

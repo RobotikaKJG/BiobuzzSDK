@@ -1,0 +1,31 @@
+[    1.628751] hub 1-0:1.0: USB hub found
+[    1.628788] hub 1-0:1.0: 1 port detected
+[  255.134088] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[  255.134201] usb 1-1: Device not responding to set address.
+[  255.334293] usb 1-1: Device not responding to set address.
+[  255.537508] usb 1-1: device not accepting address 2, error -71
+[  255.645791] usb 1-1: new high-speed USB device number 3 using xhci-hcd
+[  255.646407] usb 1-1: Device not responding to set address.
+[  255.846105] usb 1-1: Device not responding to set address.
+[  256.045929] usb 1-1: device not accepting address 3, error -71
+[  256.151017] usb 1-1: new high-speed USB device number 4 using xhci-hcd
+[  256.151189] usb 1-1: Device not responding to set address.
+[  256.351076] usb 1-1: Device not responding to set address.
+[  256.551026] usb 1-1: device not accepting address 4, error -71
+[  256.826603] usb 1-1: new high-speed USB device number 6 using xhci-hcd
+[  256.827233] usb 1-1: Device not responding to set address.
+[  257.026755] usb 1-1: Device not responding to set address.
+[  257.226720] usb 1-1: device not accepting address 6, error -71
+[  257.335046] usb 1-1: new high-speed USB device number 7 using xhci-hcd
+[  257.335700] usb 1-1: Device not responding to set address.
+[  257.535072] usb 1-1: Device not responding to set address.
+[  257.735146] usb 1-1: device not accepting address 7, error -71
+[  257.840093] usb 1-1: new high-speed USB device number 8 using xhci-hcd
+[  257.840712] usb 1-1: Device not responding to set address.
+[  258.040264] usb 1-1: Device not responding to set address.
+[  258.240421] usb 1-1: device not accepting address 8, error -71
+[  258.345201] usb 1-1: new high-speed USB device number 9 using xhci-hcd
+[  258.345825] usb 1-1: Device not responding to set address.
+[  258.545339] usb 1-1: Device not responding to set address.
+[  258.745441] usb 1-1: device not accepting address 9, error -71
+[  258.745581] hub 1-0:1.0: unable to enumerate USB device on port 1

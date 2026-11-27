@@ -32,7 +32,7 @@ public class ServoControl {
         getServos();
         lastWrittenPos = new double[servos.length];
         java.util.Arrays.fill(lastWrittenPos, Double.NaN);
-        setTurretServosPos(OuttakeConstants.turretStartPos);
+        setTurretServosPos(OuttakeConstants.getTurretStartPos());
     }
 
     private void getServos() {
@@ -56,6 +56,11 @@ public class ServoControl {
     }
 
     public void setServoPos(int index, double position) {
+        if (OuttakeConstants.turretFixedForward
+                && (index == ServoConstants.turretServo1 || index == ServoConstants.turretServo2)) {
+            setTurretServosPos(OuttakeConstants.getTurretStartPos());
+            return;
+        }
         if (isInBounds(index, position)) {
             if (!Double.isNaN(lastWrittenPos[index])
                     && Math.abs(position - lastWrittenPos[index]) < SERVO_POS_EPSILON) {
@@ -72,6 +77,14 @@ public class ServoControl {
     }
 
     public void setTurretServosPos(double position) {
+        setTurretServosPos(position, false);
+    }
+
+    /** Explicit automatic tracking and calibration modes may bypass the legacy forward lock. */
+    public void setTurretServosPos(double position, boolean automaticTracking) {
+        if (OuttakeConstants.turretFixedForward && !automaticTracking) {
+            position = OuttakeConstants.getTurretStartPos();
+        }
         // Hard floor/ceiling at the turret's usable travel: past turretServoMax the
         // mechanism is against its hard stop and the servos stall. Callers should
         // stay inside this range; this clamp is the last line of defense.
@@ -81,11 +94,11 @@ public class ServoControl {
                 && Math.abs(position - lastTurretBasePos) < TURRET_POS_EPSILON) {
             return;
         }
-        lastTurretBasePos = position;
-
         servos[ServoConstants.turretServo1].setPosition(position * OuttakeConstants.turretServo1Mult);
 
         servos[ServoConstants.turretServo2].setPosition(position * OuttakeConstants.turretServo2Mult);
+        // Cache the pair after both writes succeed so a failed command is retried.
+        lastTurretBasePos = position;
     }
 
 //    public void setServoSpeed(int index, double speed) {

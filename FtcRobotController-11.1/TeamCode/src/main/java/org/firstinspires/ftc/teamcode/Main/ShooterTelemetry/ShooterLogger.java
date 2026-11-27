@@ -212,6 +212,11 @@ public class ShooterLogger {
 
             ShooterSample s = new ShooterSample();
             s.tMs = now - sessionStartMs;
+            s.goalVisionCorrections = sensorControl == null ? 0 : sensorControl.getGoalCalibrationCount();
+            if (sensorControl != null) {
+                s.goalVisionHeightInches = sensorControl.getGoalObservedHeightInches();
+                s.goalVisionFrameAgeMs = sensorControl.getGoalCalibrationFrameAgeMs();
+            }
             s.sampleIntervalMs = previousSampleNanos == 0 ? Double.NaN
                     : (captureStart - previousSampleNanos) / 1e6;
             previousSampleNanos = captureStart;

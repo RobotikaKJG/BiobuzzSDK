@@ -11,10 +11,11 @@ public class OuttakeStates {
     private static SubsystemState outtakeState = SubsystemState.Idle;
     private static OuttakeMotorStates outtakeMotorState = OuttakeMotorStates.idle;
     private static volatile AutoCycleShootStates autoCycleShootStates = AutoCycleShootStates.idle; // read cross-thread (cycle timer)
-    private static TurretServoStates turretServoState = TurretServoStates.idle;
+    private static volatile TurretServoStates turretServoState = TurretServoStates.idle;
     private static AutoOuttakeFarCloseStates autoOuttakeFarCloseState = AutoOuttakeFarCloseStates.idle;
-    private static AutoResetPosStates autoResetPosState = AutoResetPosStates.idle;
+    private static volatile AutoResetPosStates autoResetPosState = AutoResetPosStates.idle;
     private static volatile boolean turretTrackingEnabled = true; // read cross-thread (telemetry)
+    private static volatile boolean turretHomeHeld;
 
     public static void setInitialStates() {
         outtakeState = SubsystemState.Idle;
@@ -24,6 +25,7 @@ public class OuttakeStates {
         autoOuttakeFarCloseState = AutoOuttakeFarCloseStates.idle;
         autoResetPosState = AutoResetPosStates.idle;
         turretTrackingEnabled = true;
+        turretHomeHeld = false;
     }
 
     public static SubsystemState getOuttakeState() {
@@ -47,10 +49,16 @@ public class OuttakeStates {
     public static void setAutoCycleShootState(AutoCycleShootStates state) {autoCycleShootStates = state;}
 
     public static TurretServoStates getTurretServoState() {
-        return turretServoState;
+        return turretHomeHeld ? TurretServoStates.home : turretServoState;
+    }
+
+    public static void setTurretHomeHeld(boolean held) {
+        if (turretHomeHeld && !held) setTurretServoState(TurretServoStates.tracking);
+        turretHomeHeld = held;
     }
 
     public static void setTurretServoState(TurretServoStates state) {
+        if (state == TurretServoStates.tracking) turretTrackingEnabled = true;
         turretServoState = state;
     }
 

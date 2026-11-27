@@ -6,8 +6,11 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Autonomous.AutonomousControl;
 import org.firstinspires.ftc.teamcode.Autonomous.Autos.AudienceAuton.AudienceAuton;
+import org.firstinspires.ftc.teamcode.Autonomous.Autos.CheckPathAuton.CheckPathAuton;
 import org.firstinspires.ftc.teamcode.Autonomous.Autos.GoalAuton.GoalAuton;
 import org.firstinspires.ftc.teamcode.Autonomous.Autos.GoalAutonSolo.GoalAutonSolo;
+import org.firstinspires.ftc.teamcode.Subsystems.Intake.IntakeControl;
+import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeControl;
 
 public class AutonomousDependencies extends Dependencies {
 
@@ -29,6 +32,11 @@ public class AutonomousDependencies extends Dependencies {
     }
 
     public AutonomousControl createAutonomousControl() {
-        return new AutonomousControl(motorControl, createGoalAuton(), createGoalAutonSolo(), createAudienceAuton(),createIntakeControl(),createOuttakeControl(), turretServoControl, sensorControl);
+        IntakeControl intakeControl = createIntakeControl();
+        OuttakeControl outtakeControl = createOuttakeControl();
+        CheckPathAuton checkPathAuton = new CheckPathAuton(this, intakeControl, outtakeControl);
+        return new AutonomousControl(follower, motorControl, createGoalAuton(), createGoalAutonSolo(),
+                createAudienceAuton(), intakeControl, outtakeControl, turretServoControl, sensorControl,
+                checkPathAuton);
     }
 }

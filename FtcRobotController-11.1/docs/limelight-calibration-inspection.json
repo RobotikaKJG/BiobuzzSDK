@@ -1,0 +1,235 @@
+{
+  "captured_frame_count": 40,
+  "distinct_camera_timestamps": 40,
+  "pipeline": [
+    3.0
+  ],
+  "camera_height_m": 0.26,
+  "camera_pitch_deg": 30,
+  "reported_goal_opening_height_m": 1.35,
+  "tag_cluster": [
+    34,
+    35,
+    36,
+    37
+  ],
+  "per_frame_mean_opening": {
+    "range_m": {
+      "median": 1.4199600024082142,
+      "minimum": 1.3424416212525017,
+      "maximum": 1.4668222497412715,
+      "standard_deviation": 0.030123831247415453
+    },
+    "height_m": {
+      "median": 1.1773986541594312,
+      "minimum": 1.1685913709351083,
+      "maximum": 1.1886447141029275,
+      "standard_deviation": 0.004527128891352591
+    },
+    "height_error_m": {
+      "median": -0.17260134584056874,
+      "minimum": -0.18140862906489175,
+      "maximum": -0.1613552858970726,
+      "standard_deviation": 0.004527128891352591
+    },
+    "opening_disagreement_m": {
+      "median": 0.19489568205815666,
+      "minimum": 0.020716646688761695,
+      "maximum": 0.23708436720746232,
+      "standard_deviation": 0.04896111632820886
+    },
+    "pitch_for_reported_height_deg": {
+      "median": 37.360739786223654,
+      "minimum": 36.89837188043485,
+      "maximum": 37.838070456621566,
+      "standard_deviation": 0.15180696341799285
+    }
+  },
+  "outer_tag_center_baseline_m": {
+    "median": 0.3340872164653613,
+    "minimum": 0.3308985606884297,
+    "maximum": 0.36356831244277804,
+    "standard_deviation": 0.004897681981204901
+  },
+  "expected_outer_tag_center_baseline_m": 0.3302,
+  "limits": [
+    "Live read-only measurements only; no ground-truth current range or new physical height check.",
+    "Per-tag pose ambiguity and/or inaccurate mounting or target geometry can explain disagreement. Do not enable mounting confirmation from this sample.",
+    "Required pitch assumes the reported opening height is exact; this is a diagnostic, not an applied calibration.",
+    "Averages shown here include mutually inconsistent per-tag solutions for diagnosis; they are not an accepted production shot observation.",
+    "A camera pitch near 37.4 degrees would explain height under fixed-height assumptions, but the goal-height reference, tag geometry and pose ambiguity remain alternatives; no pitch correction was applied.",
+    "Official manual Figure 9-10 identifies ~135.9 cm as the upper opening bottom edge, so the earlier 135 cm opening-center assumption is unverified; see official_field_verification."
+  ],
+  "sources": [
+    "https://docs.limelightvision.io/docs/docs-limelight/apis/rest-http-api",
+    "https://docs.limelightvision.io/docs/docs-limelight/apis/json-results-specification",
+    "https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltag-coordinate-systems"
+  ],
+  "inspection_method": "Read-only GET /results, /status and /pipeline-atindex?index=3 from attached Limelight; no configuration writes or robot actuation.",
+  "source_endpoint": "http://172.29.0.1:5807",
+  "capture_start_utc": "2026-11-16T16:32:39.319157+00:00",
+  "capture_end_utc": "2026-11-16T16:32:42.749574+00:00",
+  "pipeline_settings": {
+    "pipeline_type": "pipe_fiducial",
+    "fiducial_type": "aprilClassic36h11",
+    "fiducial_size": 82.55,
+    "fiducial_skip3d": 0,
+    "image_flip": 0,
+    "send_corners": 0,
+    "rsf": 0.0,
+    "rss": 0.0,
+    "rsu": 0.0,
+    "rsroll": 0.0,
+    "rspitch": 0.0,
+    "rsyaw": 0.0,
+    "fiducial_size_unit": "mm"
+  },
+  "status": {
+    "fps": 61.37849044799805,
+    "pipelineIndex": 3,
+    "pipelineType": "pipe_fiducial",
+    "ignoreNT": 1
+  },
+  "camera_latency_ms": {
+    "cl": 16.275556564331055,
+    "tl": 14.883490562438965
+  },
+  "observed_rotation_issue": "Per-tag camera-space rotation about X changes sign between plausible AprilTag pose solutions; inferred opening points disagree even when tag-center baselines remain close.",
+  "scale_crosscheck": "Outer-tag center baseline median 334.1 mm versus modeled 330.2 mm (~1.2% difference); this does not establish physical marker size or full distance accuracy.",
+  "production_match": "Opening estimates reproduce GoalVisionCalibration.openingInCamera (Rz(yaw) Ry(pitch) Rx(roll)) followed by GoalCameraCalibration height/range transform at zero turret angle. FTC SDK 11.1 bytecode confirms JSON [rx,ry,rz] is exposed as roll,pitch,yaw.",
+  "known_90cm_reference_followup": {
+    "capture_start_utc": "2026-11-16T16:35:48.678266+00:00",
+    "capture_end_utc": "2026-11-16T16:35:49.765124+00:00",
+    "frame_count": 20,
+    "distinct_timestamps": 20,
+    "user_confirmed_horizontal_release_to_opening_m": 0.9,
+    "lens_height_m": 0.26,
+    "reported_opening_height_m": 1.35,
+    "reported_pitch_deg": 30,
+    "median_mean_opening_camera_xyz_m": [
+      -0.0031269219938424493,
+      -0.08106434433395865,
+      1.6907227144308736
+    ],
+    "observed_horizontal_range_m": 1.4236800832216687,
+    "horizontal_range_error_m": 0.5236800832216687,
+    "observed_opening_height_m": 1.175565138749774,
+    "expected_lens_to_opening_length_m_assuming_release_at_pivot": 1.4135416513141734,
+    "observed_lens_to_opening_length_m": 1.6926678654289953,
+    "diagnostic_uniform_scale_for_expected_length": 0.8350968788291617,
+    "diagnostic_pitch_deg_for_height_and_range": 47.708885352679424,
+    "expected_camera_goal_yz_m_at_30deg_pitch": [
+      -0.4939676901250381,
+      1.324422863405995
+    ],
+    "interpretation": "Pitch alone preserves vector length and cannot satisfy both 90 cm horizontal range and 135 cm opening height. A uniform scale alone preserves elevation angle and also cannot satisfy both references. These assumptions suggest both scale/pose/geometry and elevation issues, not an applied correction.",
+    "assumptions": [
+      "Camera axis and ball-release point share horizontal position; actual muzzle offset is unmeasured. CAD flywheel shaft offsets of roughly5cm are not a measured release point.",
+      "Raw mean includes per-tag ambiguous pose solutions; length and implied scale are diagnostic only.",
+      "The user reference is the centre of the goal opening, with height1.35m; verify which physical feature is targeted before physical calibration."
+    ],
+    "applied_changes": "none"
+  },
+  "official_field_verification": {
+    "manual_version": "BIOBUZZ Competition Manual TU09, updated 2026-11-12; Section 9 version TU06",
+    "sources": [
+      {
+        "url": "https://ftc-resources.firstinspires.org/ftc/archive/2027/game/cm-html/BIOBUZZ%20Competition%20Manual%20-%20TU09.htm",
+        "location": "Section 9.9 and Figures 9-10, 9-15, 9-17"
+      },
+      {
+        "url": "https://ftc-resources.firstinspires.org/ftc/archive/2027/game/manual-09",
+        "location": "Printed page 71 Figure 9-10; page 75 Figure 9-15; page 76 Red audience IDs"
+      },
+      {
+        "url": "https://ftc-resources.firstinspires.org/ftc/field/apriltag-art",
+        "location": "Production artwork page 2, Red audience IDs 34-37"
+      },
+      {
+        "url": "https://repo.maven.apache.org/maven2/org/firstinspires/ftc/Vision/12.0.0/Vision-12.0.0-sources.jar",
+        "location": "org/firstinspires/ftc/vision/apriltag/AprilTagGameDatabase.java:getBioBuzzCluster",
+        "sha256": "756294f8307da88b85a73c5a804dbc20f65dd60af97534ed3dea8f38e528aba8"
+      },
+      {
+        "url": "https://github.com/FIRST-Tech-Challenge/FtcRobotController/blob/master/README.md",
+        "location": "Version 12.0 Enhancements: cluster origin is at CELL opening center"
+      }
+    ],
+    "tag_family": "36h11",
+    "tag_black_edge_size_inches": 3.25,
+    "tag_black_edge_size_mm": 82.55,
+    "red_audience_ids": [
+      34,
+      35,
+      36,
+      37
+    ],
+    "member_x_offsets_inches": [
+      -6.5,
+      -2.75,
+      2.75,
+      6.5
+    ],
+    "outer_tag_center_span_inches": 13.0,
+    "outer_tag_center_span_mm": 330.2,
+    "cluster_row_to_front_cell_reference_inches_from_figure": 7.188000000000001,
+    "sdk_tag_center_positions_relative_to_cell_opening_inches": [
+      [
+        -6.5,
+        7.1874,
+        -5.622
+      ],
+      [
+        -2.75,
+        7.1874,
+        -5.622
+      ],
+      [
+        2.75,
+        7.1874,
+        -5.622
+      ],
+      [
+        6.5,
+        7.1874,
+        -5.622
+      ]
+    ],
+    "software_geometry_result": "GoalVisionCalibration tag size and relative position constants match FIRST SDK 12.0 source exactly; the manual figure independently supports X offsets and 7.188-inch longitudinal reference (drawing rounded). No geometry constant change is indicated by these sources.",
+    "high_cell_opening_bottom_height_inches": 53.5,
+    "high_cell_opening_bottom_height_cm_exact_conversion": 135.89000000000001,
+    "high_cell_opening_top_height_inches": 65.6,
+    "high_cell_opening_top_height_cm_exact_conversion": 166.624,
+    "vertical_midpoint_of_labeled_top_bottom_inches": 59.55,
+    "vertical_midpoint_of_labeled_top_bottom_cm": 151.257,
+    "height_reference_finding": "The user-reported 135 cm closely matches the official high-opening bottom edge (53.5 inches), not its center. The earlier live discrepancy comparison used 135 cm as a center-height reference and must not be treated as a validated calibration residual.",
+    "height_reference_limits": "The vertical midpoint above is arithmetic from nominal top/bottom labels; it is not a new exact SDK-origin height calibration. HIVE tipping moves the CELL and AprilTags, and the physical target/measurement reference still matters.",
+    "drawing_limits": "Manual Section 9.1 states nominal illustration dimensions generally tolerate +/-1 inch (2.5 cm); the official field CAD is the construction reference. The manual cannot establish the scale of a separately printed practice target.",
+    "sdk_source_artifact_sha256": "756294f8307da88b85a73c5a804dbc20f65dd60af97534ed3dea8f38e528aba8",
+    "sdk_source_file": "org/firstinspires/ftc/vision/apriltag/AprilTagGameDatabase.java#getBioBuzzCluster",
+    "sdk_tag_positions_relative_to_cluster_origin_in": [
+      [
+        -6.5,
+        7.1874,
+        -5.622
+      ],
+      [
+        -2.75,
+        7.1874,
+        -5.622
+      ],
+      [
+        2.75,
+        7.1874,
+        -5.622
+      ],
+      [
+        6.5,
+        7.1874,
+        -5.622
+      ]
+    ],
+    "coordinate_limit": "The constants match SDK metadata; mapping SDK cluster axes to Limelight pose axes requires a separate coordinate-frame audit. This report does not establish a new axis-sign correction."
+  },
+  "reported_height_reference_status": "135 cm was reported for the goal; official drawing places that approximately at the high-opening bottom edge. The numerical diagnostic comparisons retain the reported value but do not confirm it as opening-center height."
+}

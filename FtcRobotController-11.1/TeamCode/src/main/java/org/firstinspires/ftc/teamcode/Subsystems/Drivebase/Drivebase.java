@@ -99,9 +99,13 @@ public class Drivebase {
 
     public void gamepadDrive(double maxSpeed) {
         selectGamepad();
-        double y = currentGamepad.left_stick_y;// * yGain;
-        double x = currentGamepad.left_stick_x;// * xGain;
-        double rotation = -currentGamepad.right_stick_x;// * rotationGain;
+        gamepadDrive(currentGamepad, maxSpeed);
+    }
+
+    public void gamepadDrive(Gamepad input, double maxSpeed) {
+        double y = input.left_stick_y;
+        double x = input.left_stick_x;
+        double rotation = -input.right_stick_x;
 
         // Snap to full power straight if within 5 degrees of vertical (top/bottom)
         if (Math.abs(y) > 0.7) {
@@ -147,7 +151,9 @@ public class Drivebase {
     }
 
     private void driverOrientedGamepadDrive(double y, double x, double rotation, double maxSpeed) {
-        double botHeading = sensorControl.getLocalizerAngle();
+        // Joystick forward is +Y; Pedro's zero heading is +X. Convert only this
+        // input frame so field-centric controls keep their existing orientation.
+        double botHeading = sensorControl.getLocalizerAngle() - Math.PI / 2.0;
         double rotX = x * Math.cos(botHeading) - y * Math.sin(botHeading);
         double rotY = x * Math.sin(botHeading) + y * Math.cos(botHeading);
         double denominator = Math.max(Math.abs(rotY) + Math.abs(rotX) + Math.abs(rotation), 1);

@@ -33,11 +33,17 @@ public class GeneralRedTeleOp extends LinearOpMode {
         GlobalVariables.rpmOffset = 0;
 
         Dependencies dependencies = new Dependencies(hardwareMap, gamepad1, gamepad2, telemetry);
-        IterativeController iterativeController = new IterativeController(dependencies);
+        IterativeController iterativeController = new IterativeController(dependencies, automaticShootingEnabled());
         DrivebaseController drivebaseController = dependencies.createDrivebaseController();
 
         for (LynxModule hub : allHubs) {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+        }
+
+        if (automaticShootingEnabled()) {
+            telemetry.addLine("Automatic shooting: calibration required before feeding");
+            telemetry.addLine("Share: pause/resume; left bumper or left trigger: pause");
+            telemetry.update();
         }
 
         waitForStart();
@@ -52,7 +58,7 @@ public class GeneralRedTeleOp extends LinearOpMode {
         // (motors 4..7). Turret: Pinpoint localizer + turret servo tracking.
         ControlThread controlThread = new ControlThread(this, allHubs, iterativeController);
         TurretThread turretThread = new TurretThread(this, dependencies.sensorControl,
-                dependencies.turretServoControl, gamepad1);
+                dependencies.turretServoControl, gamepad1, gamepad2, true);
         controlThread.start();
         turretThread.start();
 
@@ -97,17 +103,35 @@ public class GeneralRedTeleOp extends LinearOpMode {
                 }
                 prevShootState = shootState;
 
-                if (gamepad1.triangle) break;
+                if (gamepad1.triangle || gamepad2.triangle) break;
 
                 // Throttle telemetry so it never caps the fast drive loop.
                 long nowMs = System.currentTimeMillis();
                 if (nowMs - lastTelemetryMs >= TELEMETRY_INTERVAL_MS) {
                     telemetry.addData("Deployed", BuildInfo.DEPLOYED);
                     telemetry.addData("Alliance", GlobalVariables.alliance);
+                    if (automaticShootingEnabled()) {
+                        telemetry.addData("Automatic shooting", dependencies.automaticShootController.getStatus());
+                        telemetry.addData("Auto armed", dependencies.automaticShootController.isArmed());
+                        org.firstinspires.ftc.teamcode.Subsystems.Outtake.AutomaticShoot.AutomaticShootController.AimCommand aim =
+                                dependencies.automaticShootController.getAimCommand();
+                        if (aim != null) {
+                            telemetry.addData("Auto solution", "range=%.1f in RPM=%.0f yaw=%.1f flight=%.3f s",
+                                    aim.solution.distanceInches, aim.solution.rpm,
+                                    aim.solution.angleDeg, aim.solution.flightTimeSec);
+                        }
+                    }
+                    double velocityToRpm = 60.0 / MotorConstants.OUTTAKE_TICKS_PER_REVOLUTION;
+                    telemetry.addData("Outtake target (RPM)", "%.0f",
+                            dependencies.motorControl.getLastCommandedVelocity(MotorConstants.outtake1) * velocityToRpm);
+                    telemetry.addData("Outtake actual (RPM)", "1=%.0f 2=%.0f",
+                            dependencies.motorControl.getMotorVelocity(MotorConstants.outtake1) * velocityToRpm,
+                            dependencies.motorControl.getMotorVelocity(MotorConstants.outtake2) * velocityToRpm);
                     com.pedropathing.geometry.Pose pose = dependencies.sensorControl.getLocalizerPose();
                     telemetry.addData("Robot pose", "x=%.1f y=%.1f heading=%.1f deg",
                             pose.getX(), pose.getY(), Math.toDegrees(pose.getHeading()));
                     telemetry.addData("Turret mode", OuttakeStates.getTurretServoState());
+                    telemetry.addData("Goal vision", dependencies.sensorControl.getGoalVisionStatus());
                     telemetry.addData("Turret servo commands", "1=%.4f 2=%.4f",
                             dependencies.servoControl.getServoPos(1),
                             dependencies.servoControl.getServoPos(2));
@@ -152,6 +176,8 @@ public class GeneralRedTeleOp extends LinearOpMode {
             dependencies.shooterLogger.stop();
         }
     }
+
+    protected boolean automaticShootingEnabled() { return false; }
 
     private static double hz(double ms) {
         return ms > 0 ? 1000.0 / ms : 0.0;

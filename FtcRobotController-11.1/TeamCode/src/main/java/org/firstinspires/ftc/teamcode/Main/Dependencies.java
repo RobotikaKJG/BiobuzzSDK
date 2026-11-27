@@ -29,8 +29,10 @@ import org.firstinspires.ftc.teamcode.Subsystems.Outtake.AutoResetPos.AutoResetP
 import org.firstinspires.ftc.teamcode.Main.ShooterTelemetry.ShooterLogger;
 import org.firstinspires.ftc.teamcode.Main.ShooterTelemetry.ShooterTelemetryServer;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeControl;
+import org.firstinspires.ftc.teamcode.Subsystems.Outtake.AutomaticShoot.AutomaticShootController;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeMotor.OuttakeMotorControl;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.TurretServo.TurretServoControl;
+import org.firstinspires.ftc.teamcode.Subsystems.Outtake.TurretServo.TurretAngleFeedback;
 
 public class Dependencies {
     public final HardwareMap hardwareMap;
@@ -43,6 +45,7 @@ public class Dependencies {
     public SensorControl sensorControl;
     public ServoControl servoControl;
     public TurretServoControl turretServoControl;
+    public AutomaticShootController automaticShootController;
     public ShooterLogger shooterLogger;
     public EdgeDetection edgeDetection = new EdgeDetection();
 
@@ -68,7 +71,10 @@ public class Dependencies {
         motorControl = new MotorControl(hardwareMap);
         sensorControl = new SensorControl(hardwareMap, edgeDetection, pedroLocalizer);
         servoControl = new ServoControl(hardwareMap);
-        turretServoControl = new TurretServoControl(servoControl, sensorControl);
+        turretServoControl = new TurretServoControl(servoControl, sensorControl,
+                TurretAngleFeedback.create(hardwareMap));
+        automaticShootController = new AutomaticShootController(sensorControl, motorControl, turretServoControl);
+        turretServoControl.setAutomaticShootController(automaticShootController);
         shooterLogger = new ShooterLogger(motorControl, sensorControl, turretServoControl, servoControl);
         // Persistent singleton (no-op after the first OpMode); serves recorded
         // sessions + live stream to the laptop viewer on port 8765.
@@ -88,11 +94,11 @@ public class Dependencies {
     }
 
     public OuttakeControl createOuttakeControl() {
-        return new OuttakeControl(createOuttakeMotorControl(), createAutoCycleShootLogic(), createAutoOuttakeFarCloseControl(), createAutoResetPosControl(), motorControl);
+        return new OuttakeControl(createOuttakeMotorControl(), createAutoCycleShootLogic(), createAutoOuttakeFarCloseControl(), createAutoResetPosControl(), motorControl, automaticShootController);
     }
 
     private OuttakeMotorControl createOuttakeMotorControl() {
-        return new OuttakeMotorControl(motorControl, sensorControl);
+        return new OuttakeMotorControl(motorControl, sensorControl, automaticShootController);
     }
 
     public IntakeControl createIntakeControl() {
@@ -120,7 +126,7 @@ public class Dependencies {
     }
 
     private AutoCycleShootLogic createAutoCycleShootLogic() {
-        return new AutoCycleShootLogic(sensorControl, motorControl);
+        return new AutoCycleShootLogic(sensorControl, motorControl, automaticShootController);
     }
 
     private AutoOuttakeFarCloseControl createAutoOuttakeFarCloseControl() {

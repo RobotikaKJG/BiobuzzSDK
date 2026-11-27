@@ -2,10 +2,15 @@
 
 Logging starts automatically after Start in General Red/Blue TeleOp, General Autonomous,
 Shooter Distance Tuning TeleOp, and Outtake Manual Control. Stop normally to flush the file.
-The logger retains the newest 40 sessions. Outtake Manual Control records motors and
-battery only; use normal TeleOp to capture servos, ball sensors and localization too.
+The logger retains the newest 40 sessions. Outtake Manual Control records motors,
+battery and servo commands; use normal TeleOp to capture ball sensors and localization too.
 The header's sensorsAvailable/servosAvailable flags identify available hardware context;
-ignore subsystem states and ball flags in motor-only manual sessions.
+ignore subsystem states and ball flags in Outtake Manual Control sessions.
+
+In **Outtake Manual Control**, use Cross to toggle the flywheel, Circle to toggle
+intake and transfer, and D-pad up/down to adjust RPM. Square unlocks the latch and
+Triangle locks it. D-pad left/right turns the turret 5 degrees per press within
+its configured travel. The latch locks on START and STOP.
 
 ## Reproduce and retrieve
 

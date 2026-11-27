@@ -6,6 +6,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Outtake.AutoOuttakeFarClose.Aut
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.AutoResetPos.AutoResetPosControl;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeMotor.OuttakeMotorControl;
 import org.firstinspires.ftc.teamcode.Subsystems.SubsystemState;
+import org.firstinspires.ftc.teamcode.Subsystems.Outtake.AutomaticShoot.AutomaticShootController;
 
 public class OuttakeControl {
     private final OuttakeMotorControl outtakeMotorControl;
@@ -17,11 +18,15 @@ public class OuttakeControl {
     // NOTE: the turret is intentionally NOT updated here. In TeleOp it runs on the
     // dedicated TurretThread; in Autonomous it is updated by AutonomousControl.
     public OuttakeControl(OuttakeMotorControl outtakeMotorControl, AutoCycleShootLogic autoCycleShootLogic, AutoOuttakeFarCloseControl autoOuttakeFarCloseControl, AutoResetPosControl autoResetPosControl, MotorControl motorControl) {
+        this(outtakeMotorControl, autoCycleShootLogic, autoOuttakeFarCloseControl, autoResetPosControl, motorControl, null);
+    }
+
+    public OuttakeControl(OuttakeMotorControl outtakeMotorControl, AutoCycleShootLogic autoCycleShootLogic, AutoOuttakeFarCloseControl autoOuttakeFarCloseControl, AutoResetPosControl autoResetPosControl, MotorControl motorControl, AutomaticShootController automaticShoot) {
         this.outtakeMotorControl = outtakeMotorControl;
         this.autoCycleShootLogic = autoCycleShootLogic;
         this.autoOuttakeFarCloseControl = autoOuttakeFarCloseControl;
         this.autoResetPosControl = autoResetPosControl;
-        this.autoCycleShootControl = new AutoCycleShootControl(motorControl);
+        this.autoCycleShootControl = new AutoCycleShootControl(motorControl, automaticShoot);
     }
 
     public void update() {

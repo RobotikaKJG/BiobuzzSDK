@@ -37,7 +37,10 @@ public class MotorControl {
     // per-loop I2C cost on the outtake when shooting.
     private final DcMotor.RunMode[] lastMode = new DcMotor.RunMode[8];
     private final PIDFCoefficients[] lastPidf = new PIDFCoefficients[8];
-    private final double[] lastWrittenVelocity = new double[8];
+    // Requested ticks/s are retained across hardware-call failures for retries.
+    private final double[] velocityTargets = new double[8];
+    private final long[] lastVelocityWriteNs = new long[8];
+    private static final long VELOCITY_REFRESH_NS = 250_000_000L;
 
     // True while a motor is velocity-controlled (setMotorRPM). setMotors() skips
     // these so a redundant setPower can't clobber the velocity target and force
@@ -47,7 +50,7 @@ public class MotorControl {
     public MotorControl(HardwareMap hardwareMap) {
         this.hardwareMap = hardwareMap;
         java.util.Arrays.fill(lastWrittenSpeeds, Double.POSITIVE_INFINITY);
-        java.util.Arrays.fill(lastWrittenVelocity, Double.POSITIVE_INFINITY);
+        java.util.Arrays.fill(velocityTargets, Double.POSITIVE_INFINITY);
         getMotors();
     }
 
@@ -118,6 +121,9 @@ public class MotorControl {
         for (int i = 0; i < Utilities.configLength(index); i++) {
             int mi = Utilities.motorIndex(index, i);
             if (velocityControlled[mi]) {
+                if (Double.isFinite(velocityTargets[mi])) {
+                    writeVelocityIfNeeded(mi);
+                }
                 continue;
             }
             double speed = motorSpeeds[mi];
@@ -126,7 +132,7 @@ public class MotorControl {
                 lastWrittenSpeeds[mi] = speed;
                 // A power write overrides any velocity target; force the next
                 // setMotorRPM to re-issue setVelocity for this motor.
-                lastWrittenVelocity[mi] = Double.POSITIVE_INFINITY;
+                velocityTargets[mi] = Double.POSITIVE_INFINITY;
             }
         }
     }
@@ -192,8 +198,12 @@ public class MotorControl {
      * @noinspection unused
      */
     public void resetMotors() {
-        for (DcMotor i : motors)
-            i.setPower(0);
+        setMotorSpeed(MotorConstants.all, 0);
+        for (int i = 0; i < motors.length; i++) {
+            motors[i].setPower(0);
+            lastWrittenSpeeds[i] = 0;
+            velocityTargets[i] = Double.POSITIVE_INFINITY;
+        }
     }
 
     public int getMotorPosition(int index) {
@@ -245,12 +255,13 @@ public class MotorControl {
     }
 
     /**
-     * Last velocity target written via setMotorRPM (ticks/s), or NaN if the motor is
-     * currently power-controlled / no target has been written. Read-only, for telemetry.
+     * Requested velocity target (ticks/s), or NaN while power-controlled or before the
+     * first request. SDK transport errors may be handled internally, so the target is
+     * retained for periodic retries. Read-only, for telemetry.
      */
     public double getLastCommandedVelocity(int index) {
         int mi = Utilities.motorIndex(index, 0);
-        double v = lastWrittenVelocity[mi];
+        double v = velocityTargets[mi];
         return (v == Double.POSITIVE_INFINITY || !velocityControlled[mi]) ? Double.NaN : v;
     }
 
@@ -259,10 +270,18 @@ public class MotorControl {
     }
 
     public void setMotorRPM(int index, double velocityTicksPerSecond, PIDFCoefficients pidf) {
+        // Retain the whole group's request before any hardware call can fail.
+        for (int i = 0; i < Utilities.configLength(index); i++) {
+            int mi = Utilities.motorIndex(index, i);
+            velocityControlled[mi] = true;
+            if (velocityTargets[mi] != velocityTicksPerSecond) {
+                velocityTargets[mi] = velocityTicksPerSecond;
+                lastVelocityWriteNs[mi] = System.nanoTime() - VELOCITY_REFRESH_NS;
+            }
+        }
         for (int i = 0; i < Utilities.configLength(index); i++) {
             int mi = Utilities.motorIndex(index, i);
             DcMotorEx motor = motors[mi];
-            velocityControlled[mi] = true;
 
             // setMode and setPIDFCoefficients are blocking config writes; only
             // issue them when they actually change instead of every loop.
@@ -274,14 +293,22 @@ public class MotorControl {
                 motor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidf);
                 lastPidf[mi] = pidf;
             }
-            if (lastWrittenVelocity[mi] != velocityTicksPerSecond) {
-                motor.setVelocity(velocityTicksPerSecond);
-                lastWrittenVelocity[mi] = velocityTicksPerSecond;
-                // A velocity write overrides any power; force the next setMotors
-                // to re-issue setPower for this motor.
-                lastWrittenSpeeds[mi] = Double.POSITIVE_INFINITY;
-            }
+            writeVelocityIfNeeded(mi);
         }
+    }
+
+    private void writeVelocityIfNeeded(int motorIndex) {
+        long nowNs = System.nanoTime();
+        if (nowNs - lastVelocityWriteNs[motorIndex] < VELOCITY_REFRESH_NS) {
+            return;
+        }
+        // The SDK can handle a transport failure internally. Refresh unchanged
+        // targets periodically so the requested speed is sent again after a loss.
+        // Invalidate power first because the velocity write can partly succeed
+        // before an exception, and a later power command must still be sent.
+        lastWrittenSpeeds[motorIndex] = Double.POSITIVE_INFINITY;
+        motors[motorIndex].setVelocity(velocityTargets[motorIndex]);
+        lastVelocityWriteNs[motorIndex] = System.nanoTime();
     }
 
     private static boolean pidfEquals(PIDFCoefficients a, PIDFCoefficients b) {

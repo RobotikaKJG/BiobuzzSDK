@@ -1,0 +1,246 @@
+{
+  "diagnostic_only": true,
+  "gear_ratio": 1.5384615384615385,
+  "tested_servo_interval": [
+    0.490688,
+    0.546562
+  ],
+  "servo_positions": {
+    "left5": 0.527937,
+    "left15": 0.546562,
+    "right15": 0.490688,
+    "right10": 0.5,
+    "left10": 0.537249,
+    "centre": 0.518625
+  },
+  "fresh_frames_per_position": {
+    "left5": 60,
+    "left15": 60,
+    "right15": 60,
+    "right10": 60,
+    "left10": 60,
+    "centre": 60
+  },
+  "frame_block_length": 5,
+  "requested_bootstrap_resamples": 1000,
+  "methods": {
+    "least_squares": {
+      "degrees_per_servo_position": 449.14368015810834,
+      "servo_travel_deg_assuming_gear_ratio": 291.9433921027704,
+      "angles_deg_arbitrary_reference": [
+        -0.0,
+        9.564128757005662,
+        -16.100582190040363,
+        -11.249287790995947,
+        4.957197933732698,
+        -4.1214611969830415
+      ],
+      "up_axis_camera_xyz": [
+        -0.021476604690195147,
+        -0.7198565226421143,
+        0.6937905608038961
+      ],
+      "residuals_deg": [
+        -0.6604290674267759,
+        0.5383986466340929,
+        -0.030858315257795255,
+        0.6380101341543316,
+        0.1143429166736043,
+        -0.5994643147775278
+      ],
+      "rms_residual_deg": 0.5010789342324086,
+      "maximum_residual_deg": 0.6604290674267759,
+      "r_squared": 0.9968010129905561,
+      "bootstrap_95_percent_degrees_per_servo_position": [
+        443.31892695342185,
+        455.3105720583344
+      ],
+      "bootstrap_95_percent_servo_travel_deg": [
+        288.15730251972417,
+        295.95187183791734
+      ],
+      "leave_one_position_out": [
+        {
+          "omitted_position": "left5",
+          "degrees_per_servo_position": 451.86286281345974,
+          "servo_travel_deg": 293.7108608287488
+        },
+        {
+          "omitted_position": "left15",
+          "degrees_per_servo_position": 437.76642476822,
+          "servo_travel_deg": 284.548176099343
+        },
+        {
+          "omitted_position": "right15",
+          "degrees_per_servo_position": 448.52565793667844,
+          "servo_travel_deg": 291.54167765884097
+        },
+        {
+          "omitted_position": "right10",
+          "degrees_per_servo_position": 457.7653084840947,
+          "servo_travel_deg": 297.54745051466153
+        },
+        {
+          "omitted_position": "left10",
+          "degrees_per_servo_position": 447.96658760556335,
+          "servo_travel_deg": 291.1782819436162
+        },
+        {
+          "omitted_position": "centre",
+          "degrees_per_servo_position": 448.6604869030408,
+          "servo_travel_deg": 291.6293164869765
+        }
+      ]
+    },
+    "outer": {
+      "degrees_per_servo_position": 445.76799889059504,
+      "servo_travel_deg_assuming_gear_ratio": 289.74919927888675,
+      "angles_deg_arbitrary_reference": [
+        -0.0,
+        9.276695719456612,
+        -16.275598235539384,
+        -11.08377482011774,
+        4.815089336067643,
+        -4.336370271164434
+      ],
+      "up_axis_camera_xyz": [
+        -0.02127067425739336,
+        -0.7163902673969278,
+        0.6973754678762325
+      ],
+      "residuals_deg": [
+        -0.52524092084127,
+        0.4490258192779919,
+        -0.19642696570489449,
+        0.8444048440475296,
+        0.1388568095571543,
+        -0.7106195863364846
+      ],
+      "rms_residual_deg": 0.5405809706320368,
+      "maximum_residual_deg": 0.8444048440475296,
+      "r_squared": 0.9962223448292469,
+      "bootstrap_95_percent_degrees_per_servo_position": [
+        439.88182965033775,
+        451.99800020437027
+      ],
+      "bootstrap_95_percent_servo_travel_deg": [
+        285.9231892727195,
+        293.7987001328407
+      ],
+      "leave_one_position_out": [
+        {
+          "omitted_position": "left5",
+          "degrees_per_servo_position": 447.93312440516877,
+          "servo_travel_deg": 291.1565308633597
+        },
+        {
+          "omitted_position": "left15",
+          "degrees_per_servo_position": 436.26656108937885,
+          "servo_travel_deg": 283.57326470809625
+        },
+        {
+          "omitted_position": "right15",
+          "degrees_per_servo_position": 440.7696213949771,
+          "servo_travel_deg": 286.5002539067351
+        },
+        {
+          "omitted_position": "right10",
+          "degrees_per_servo_position": 457.1643639210184,
+          "servo_travel_deg": 297.15683654866194
+        },
+        {
+          "omitted_position": "left10",
+          "degrees_per_servo_position": 444.3394664241481,
+          "servo_travel_deg": 288.82065317569624
+        },
+        {
+          "omitted_position": "centre",
+          "degrees_per_servo_position": 445.2008384472472,
+          "servo_travel_deg": 289.38054499071063
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Assumes a stationary rigid goal with a horizontal tag row, a stationary chassis and a vertical turret axis.",
+    "Only the sampled servo interval is characterized; linearity outside it is unvalidated.",
+    "This fit does not establish physical forward zero, safe stops, full travel, response timing or shooting accuracy.",
+    "Frame bootstrap understates systematic pose/depth errors; compare both row-direction methods and leave-one-position-out results.",
+    "Servo-travel conversion assumes the supplied gear-ratio factor is correct. A negative signed slope indicates reversed direction."
+  ],
+  "pitch_independent_pairwise_check": {
+    "degrees_per_servo_position": 450.33756880326104,
+    "servo_travel_deg_assuming_gear_ratio": 292.71941972211965,
+    "pairwise_rms_residual_deg": 0.7653984883023673,
+    "pair_count": 15,
+    "method": "acos(dot(unitrow_i, unitrow_j)) versus absolute servo delta; no fitted camera axis, pitch or roll"
+  },
+  "commands_source": {
+    "path": "docs/calibration/turret-pan-commands.csv",
+    "sha256": "4318e7594ac6412684d8313a4dd78b17745e62f3318af68d23fff1de828b3f8a",
+    "byte_count": 909,
+    "step_count": 20
+  },
+  "input_recordings": [
+    {
+      "path": "docs/calibration/camera-pan/left5.jsonl",
+      "sha256": "385fb032810a19a1a5e1a358379aace9589c228c461ca1b4b77ecf4a3d16e553",
+      "byte_count": 35980,
+      "position": "left5",
+      "camera_start_timestamp_ms": 766608.8470600001,
+      "camera_end_timestamp_ms": 769708.9307810001,
+      "last_step_camera_timestamp_ms": 628571.877995,
+      "servo_position": 0.527937
+    },
+    {
+      "path": "docs/calibration/camera-pan/left15.jsonl",
+      "sha256": "fa97778130396f6f061b24e0fa784dc1699010a8a29818ac333c59308cd1f9a3",
+      "byte_count": 36136,
+      "position": "left15",
+      "camera_start_timestamp_ms": 834261.159168,
+      "camera_end_timestamp_ms": 837628.5367770001,
+      "last_step_camera_timestamp_ms": 813267.464977,
+      "servo_position": 0.546562
+    },
+    {
+      "path": "docs/calibration/camera-pan/right15.jsonl",
+      "sha256": "9b1198ca38969598f99d5c81834f776d189c6ce28581b04ae2db996747d18cb8",
+      "byte_count": 35964,
+      "position": "right15",
+      "camera_start_timestamp_ms": 875268.123773,
+      "camera_end_timestamp_ms": 878436.725994,
+      "last_step_camera_timestamp_ms": 861089.242319,
+      "servo_position": 0.490688
+    },
+    {
+      "path": "docs/calibration/camera-pan/right10.jsonl",
+      "sha256": "288abc627d840ef2a44dccaf46ef42bc5768ff20440787bb9e03aad61b598944",
+      "byte_count": 36307,
+      "position": "right10",
+      "camera_start_timestamp_ms": 1022545.734482,
+      "camera_end_timestamp_ms": 1025818.168369,
+      "last_step_camera_timestamp_ms": 986826.132281,
+      "servo_position": 0.5
+    },
+    {
+      "path": "docs/calibration/camera-pan/left10.jsonl",
+      "sha256": "2fa27231f09372095d9d25f02446b192e27593fd5dad9364c7221f70453add14",
+      "byte_count": 35876,
+      "position": "left10",
+      "camera_start_timestamp_ms": 1064097.918902,
+      "camera_end_timestamp_ms": 1073626.9631,
+      "last_step_camera_timestamp_ms": 1052935.256538,
+      "servo_position": 0.537249
+    },
+    {
+      "path": "docs/calibration/camera-pan/centre.jsonl",
+      "sha256": "c19e9ac992ab5d24838382196e47e1729c26e22a1b683c871c0c4e2086ecd981",
+      "byte_count": 36381,
+      "position": "centre",
+      "camera_start_timestamp_ms": 1182762.614479,
+      "camera_end_timestamp_ms": 1186715.725384,
+      "last_step_camera_timestamp_ms": 1172392.726763,
+      "servo_position": 0.518625
+    }
+  ]
+}

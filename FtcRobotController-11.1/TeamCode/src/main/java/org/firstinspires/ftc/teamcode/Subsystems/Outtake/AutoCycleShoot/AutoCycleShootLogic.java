@@ -6,6 +6,7 @@ import org.firstinspires.ftc.teamcode.HardwareInterface.Sensor.SensorControl;
 import org.firstinspires.ftc.teamcode.Main.GlobalVariables;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeConstants;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeStates;
+import org.firstinspires.ftc.teamcode.Subsystems.Outtake.AutomaticShoot.AutomaticShootController;
 
 public class AutoCycleShootLogic {
     private double currentWait = 0;
@@ -16,10 +17,17 @@ public class AutoCycleShootLogic {
     private boolean wasIfCalled = false;
     private SensorControl sensorControl;
     private MotorControl motorControl;
+    private final AutomaticShootController automaticShoot;
 
     public AutoCycleShootLogic(SensorControl sensorControl, MotorControl motorControl) {
+        this(sensorControl, motorControl, null);
+    }
+
+    public AutoCycleShootLogic(SensorControl sensorControl, MotorControl motorControl,
+                              AutomaticShootController automaticShoot) {
         this.sensorControl = sensorControl;
         this.motorControl = motorControl;
+        this.automaticShoot = automaticShoot;
     }
 
     public void update() {
@@ -51,7 +59,7 @@ public class AutoCycleShootLogic {
     }
 
     private void recalibrate() {
-        sensorControl.resetLocalizerWithLimelight();
+        // The localizer loop refreshes the observed goal continuously while driving.
         OuttakeStates.setAutoCycleShootState(AutoCycleShootStates.activate);
     }
 
@@ -109,6 +117,11 @@ public class AutoCycleShootLogic {
         }
         boolean queueEmptyHeld = clearSinceSec >= 0
                 && (now - clearSinceSec) >= OuttakeConstants.shootClearHoldSec;
+        if (!queueEmptyHeld && elapsed >= OuttakeConstants.shootFeedMaxSec
+                && automaticShoot != null && automaticShoot.isAutomaticMode()) {
+            automaticShoot.reportFeedTimeout();
+            return;
+        }
         if (queueEmptyHeld || elapsed >= OuttakeConstants.shootFeedMaxSec) {
             OuttakeStates.setAutoCycleShootState(AutoCycleShootStates.stop);
         }

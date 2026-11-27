@@ -15,6 +15,9 @@ public class ShooterSample {
     public double sampleIntervalMs;
     public double captureMs;
     public long droppedSamples;
+    public long goalVisionCorrections;
+    public double goalVisionHeightInches = Double.NaN;
+    public double goalVisionFrameAgeMs = Double.NaN;
     public int currentMotor;
     public final double[] motorPositions = new double[8];
     public final double[] motorVelocities = new double[8];
@@ -54,6 +57,9 @@ public class ShooterSample {
     public String toJsonLine() {
         StringBuilder sb = new StringBuilder(1536);
         sb.append("{\"t\":").append(tMs);
+        sb.append(",\"goalVisionCorrections\":").append(goalVisionCorrections);
+        appendNum(sb, "goalVisionHeightInches", goalVisionHeightInches);
+        appendNum(sb, "goalVisionFrameAgeMs", goalVisionFrameAgeMs);
         sb.append(",\"inferredShot\":").append(inferredShot);
         sb.append(",\"inferredShotCount\":").append(inferredShotCount);
         appendNum(sb, "inferredShotIntervalMs", inferredShotIntervalMs);

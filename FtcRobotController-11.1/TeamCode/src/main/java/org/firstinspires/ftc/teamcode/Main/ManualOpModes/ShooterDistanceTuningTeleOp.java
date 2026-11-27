@@ -77,9 +77,7 @@ public class ShooterDistanceTuningTeleOp extends LinearOpMode {
 
                 // 1. Shooter velocity tuning: Triangle = +20, Cross = -20 (ticks/s).
                 // NOT on the d-pad: ControlThread runs the normal TeleOp bindings, where
-                // dpadUp toggles the intake motor, dpadRight toggles the latch servo, and
-                // dpadLeft triggers a Limelight localizer reset — that last one would move
-                // the distance reading mid-sweep and silently corrupt a calibration point.
+                // dpadUp toggles the intake motor and dpadRight toggles the latch servo.
                 // Triangle/Cross are unbound in TeleOp and sit vertically like +/-.
                 boolean triangleNow = gamepad1.triangle;
                 boolean crossNow = gamepad1.cross;

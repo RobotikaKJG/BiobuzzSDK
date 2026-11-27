@@ -8,6 +8,8 @@ import org.firstinspires.ftc.teamcode.Main.Alliance;
 import org.firstinspires.ftc.teamcode.HardwareInterface.Gamepad.GamepadIndexValues;
 import org.firstinspires.ftc.teamcode.Main.GlobalVariables;
 
+import java.util.function.BooleanSupplier;
+
 public class SelectStartVariables {
     Gamepad gamepad1;
     Gamepad currentGamepad1 = new Gamepad();
@@ -16,75 +18,52 @@ public class SelectStartVariables {
     EdgeDetection edgeDetection;
     private boolean risingTriangleEdge;
     private boolean risingSquareEdge;
-    private boolean risingDpadUpEdge;
-    private boolean risingDpadLeftEdge;
-    private boolean risingDpadRightEdge;
+    private final BooleanSupplier selectionAllowed;
+    private boolean selectionComplete;
 
     public SelectStartVariables(Gamepad gamepad1, Telemetry telemetry) {
+        this(gamepad1, telemetry, () -> true);
+    }
+
+    public SelectStartVariables(Gamepad gamepad1, Telemetry telemetry, BooleanSupplier selectionAllowed) {
         this.gamepad1 = gamepad1;
         this.telemetry = telemetry;
+        this.selectionAllowed = selectionAllowed;
         currentGamepad1.copy(this.gamepad1);
         edgeDetection = new EdgeDetection();
-        selectAuton();
-        selectAlliance();
-        selectGateTotal();
+        if (!selectAlliance() || !selectionAllowed.getAsBoolean()) return;
+        GlobalVariables.autonomousMode = AutonomousMode.checkPath;
+        selectionComplete = true;
     }
 
-    private void selectAuton() {
-        while (!risingDpadUpEdge && !risingDpadLeftEdge && !risingDpadRightEdge) {
-            calculateGamepadValues();
-
-            telemetry.addLine("Press dpad up for audience side, dpad left for goal side, dpad right for goal side solo");
-            telemetry.update();
-            if (risingDpadUpEdge)
-                GlobalVariables.autonomousMode = AutonomousMode.audienceSide;
-            if (risingDpadLeftEdge)
-                GlobalVariables.autonomousMode = AutonomousMode.goalSide;
-            if (risingDpadRightEdge)
-                GlobalVariables.autonomousMode = AutonomousMode.goalSideSolo;
-
-        }
+    public boolean isSelectionComplete() {
+        return selectionComplete;
     }
 
-    private void selectAlliance() {
+    private boolean selectAlliance() {
         risingTriangleEdge = false;
         risingSquareEdge = false;
         while (!risingTriangleEdge && !risingSquareEdge) {
+            if (!selectionAllowed.getAsBoolean()) return false;
             calculateGamepadValues();
 
             telemetry.addLine("Press triangle for RED, press square for BLUE");
             telemetry.update();
+            if (!selectionAllowed.getAsBoolean()) return false;
             if (risingTriangleEdge)
                 GlobalVariables.alliance = Alliance.Red;
             if (risingSquareEdge)
                 GlobalVariables.alliance = Alliance.Blue;
 
         }
-    }
-
-    private void selectGateTotal() {
-        risingTriangleEdge = false;
-        risingSquareEdge = false;
-        while (!risingTriangleEdge && !risingSquareEdge) {
-            calculateGamepadValues();
-
-            telemetry.addLine("Press triangle for 3 GATES, press square for 4 GATES");
-            telemetry.update();
-            if (risingTriangleEdge)
-                GlobalVariables.gateTotal = 3;
-            if (risingSquareEdge)
-                GlobalVariables.gateTotal = 4;
-        }
+        return true;
     }
 
     private void calculateGamepadValues() {
         prevGamepad1.copy(currentGamepad1);
         currentGamepad1.copy(gamepad1);
-        edgeDetection.refreshGamepadIndex(gamepad1, prevGamepad1);
+        edgeDetection.refreshGamepadIndex(currentGamepad1, prevGamepad1);
         risingTriangleEdge = edgeDetection.rising(GamepadIndexValues.triangle);
         risingSquareEdge = edgeDetection.rising(GamepadIndexValues.square);
-        risingDpadUpEdge = edgeDetection.rising(GamepadIndexValues.dpadUp);
-        risingDpadLeftEdge = edgeDetection.rising(GamepadIndexValues.dpadLeft);
-        risingDpadRightEdge = edgeDetection.rising(GamepadIndexValues.dpadRight);
     }
 }

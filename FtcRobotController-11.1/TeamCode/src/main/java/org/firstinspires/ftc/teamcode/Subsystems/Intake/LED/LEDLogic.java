@@ -64,10 +64,11 @@ public class LEDLogic {
             } else if (turretAngle >= leftLimit - 5.0 || turretAngle <= rightLimit + 5.0) {
                 IntakeStates.setLEDState(LEDStates.outtakeMaybe); // Orange
             } else {
-                double currentRPM = motorControl.getMotorVelocity(MotorConstants.outtake);
-                double targetRPM = GlobalVariables.outtakeTargetSpeed + GlobalVariables.rpmOffset;
-                // Check if speed is within 100 RPM of target
-                if (Math.abs(currentRPM - targetRPM) < 100 && targetRPM > 100) {
+                double currentVelocity = motorControl.getMotorVelocity(MotorConstants.outtake);
+                double targetVelocity = motorControl.getLastCommandedVelocity(MotorConstants.outtake1);
+                // Motor velocities are encoder ticks/second; use the actual commanded target.
+                if (Double.isFinite(targetVelocity) && targetVelocity > 100
+                        && Math.abs(currentVelocity - targetVelocity) < 100) {
                     IntakeStates.setLEDState(LEDStates.outtakeYes); // Green
                 } else {
                     System.out.println("RED color of led");

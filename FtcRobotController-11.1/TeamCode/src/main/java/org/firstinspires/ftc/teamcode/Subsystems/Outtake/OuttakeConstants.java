@@ -1,15 +1,15 @@
 package org.firstinspires.ftc.teamcode.Subsystems.Outtake;
 
 public class OuttakeConstants {
-    // Turret servo position commanded during INIT, before tracking starts.
+    public static boolean turretFixedForward = true;
+    // Neutral turret servo position before applying the mechanical aiming trim.
     public static double turretStartPos = 0.5;
-    // Midpoint of the observed red/blue positions (about 23 turret degrees from blue).
-    public static double blueTurretStartPos = 0.2014;
-    // Added to the calculated turret aiming angle while tracking after START.
-    public static double turretAimOffsetDeg = -90.0;
+    // Mechanical aiming trim only; field-axis alignment belongs in the robot pose.
+    // Rescaled angular units retain the established startup servo position.
+    public static double turretAimOffsetDeg = 10.0 * (292.0 / 349.0);
     // Gate servo positions used during startup and ball feeding.
-    public static double lockServoLockedPos = 0.048; // 
-    public static double lockServoUnlockedPos = 0.34;
+    public static double lockServoUnlockedPos = 0.138;
+    public static double lockServoLockedPos = 0.34;
 
     public static double lockServoMinPos = Math.min(lockServoLockedPos, lockServoUnlockedPos);
     public static double lockServoMaxPos = Math.max(lockServoLockedPos, lockServoUnlockedPos);
@@ -20,21 +20,25 @@ public class OuttakeConstants {
     public static double turretServoMax = 0.9;
     public static double turretServoMin = 0.1;
 
-    // These bound the same physical travel the turret has always had; because
-    // turretDirection is -1, the RIGHT limit is the one near turretServoMax:
-    // -100 -> pos 0.81. Anything past that presses the turret into its hard stop
-    // and stalls it (the old limit-to-limit jam during fast drivetrain rotation).
-    public static double turretLimitRight = -135.0;
-    public static double turretLimitLeft = 135.0;
+    // Turret angle limits in robot coordinates.
+    // Preserve the established servo stop positions while correcting the angle scale.
+    public static double turretLimitRight = -135.0 * (292.0 / 349.0);
+    public static double turretLimitLeft = 135.0 * (292.0 / 349.0);
     public static double turretGearRatio = 20.0 / 13.0;
-    public static double turretServoTravel = 349.0;
+    // Effective angle per servo-position unit, measured over the local pan sweep.
+    // This is not a full-travel or mechanical-limit certification; see docs/turret-pan-mapping.json.
+    public static double turretServoTravel = 292.0;
 
-    // Sign of the angle -> servo-position mapping. -1 because increasing servo
-    // position rotates the turret toward negative (right) angles; flip this if
-    // the turret ever aims to the side opposite the target.
+    // Positive turret angles command increasing servo positions.
     public static double turretDirection = 1.0;
 
+    public static double getTurretStartPos() {
+        return turretStartPos + turretAimOffsetDeg * turretDirection
+                / (turretGearRatio * turretServoTravel);
+    }
+
     public static double turretServoSlewPerSec = 1.8;
+    public static double turretManualDegreesPerSecond = 30.0;
 
     public static double turretDeadZoneHysteresisDeg = 20.0;
 
@@ -71,15 +75,15 @@ public class OuttakeConstants {
     public static double shootFeedMaxSec = 3.5;     // hard cap (jam / sensor failure)
 
     // Transfer feed gating (TeleOp), ticks/s:
-    // 1) Arm near target OR settled cruise (= pre-1st-ball RPM), feed through 1 / 2.
-    // 2) After first drop has recovered to that pre-1st level once, further feed
-    //    waits until velocity is back to armed − feedResumeMarginTicks (3rd ball).
+    // Arm from the slower flywheel at the configured target fraction.
+    // After each speed drop, pause feeding until armed speed minus the resume margin.
+    // Cap the armed speed at the target and re-arm when the target changes.
     // Commanded target is often unreachable (e.g. 3600 cmd / ~3400 cruise); settle
     // frac lets us arm on real cruise instead of blocking forever at 98% of target.
     public static double feedArmTargetFrac = 0.98;      // preferred: this close to target to arm
     public static double feedArmSettleFrac = 0.90;      // fallback: arm on actual cruise ≥ this × target
-    public static double feedFirstDropTicks = 80;       // ~170 RPM dip counts as first ball
-    public static double feedResumeMarginTicks = 40;    // ~85 RPM under pre-1st-ball baseline
+    public static double feedFirstDropTicks = 80;       // ~170 RPM dip pauses feeding
+    public static double feedResumeMarginTicks = 40;    // ~85 RPM below armed speed resumes feeding
 
     // Close-mode recovery: slam to +100% power as soon as we're a little under
     // target (shot dip), and stay there until nearly back — not wait for ~214 RPM.
@@ -91,6 +95,8 @@ public class OuttakeConstants {
     // Close family +1% vs prior tune (1680 / 1600 / 1800 / 3400 RPM floor).
     public static double outtakeSpeedCloseClose = 1616;
     public static double outtakeSpeedFar = 2190;
+    // Shared forward flywheel speed for both TeleOps and autonomous, in actual RPM.
+    public static volatile double outtakeRpm = 3175.0;
     public static double outtakeSpeedClose = 1450;
     public static double outtakeSpeedCloseFar = 1818;
 

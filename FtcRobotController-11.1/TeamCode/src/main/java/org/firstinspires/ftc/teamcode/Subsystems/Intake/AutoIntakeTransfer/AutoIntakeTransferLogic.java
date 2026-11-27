@@ -141,11 +141,11 @@ public class AutoIntakeTransferLogic {
     }
 
     private boolean ballTransfer() {
-        return motorControl.getMotorCurrent(MotorConstants.transfer) > 2.5;
+        return sensorControl.isTransferBall();
     }
 
     private boolean ballIntake() {
-        return motorControl.getMotorCurrent(MotorConstants.intake) > 2.5;
+        return sensorControl.isIntakeBall();
     }
 
     private void addWaitTime(double waitTime) {

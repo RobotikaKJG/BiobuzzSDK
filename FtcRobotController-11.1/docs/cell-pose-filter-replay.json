@@ -1,0 +1,741 @@
+{
+  "camera_pitch_deg": 45,
+  "camera_roll_deg": 0,
+  "lens_height_m": 0.26,
+  "prior_normal_tilt_deg": [
+    20,
+    40
+  ],
+  "prior_tag_y_elevation_deg": [
+    -40,
+    -20
+  ],
+  "positions": {
+    "left5": {
+      "frame_count": 60,
+      "normal_tilt_deg": {
+        "median": 29.192213363405354,
+        "minimum": 26.290076550329136,
+        "maximum": 70.19085721122386,
+        "standard_deviation": 12.291642989627094
+      },
+      "raw": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 36,
+        "range_m": {
+          "median": 1.063002172610934,
+          "minimum": 1.055058588864164,
+          "maximum": 1.1394707709108316,
+          "standard_deviation": 0.021286438934237446
+        },
+        "height_m": {
+          "median": 1.501996327134468,
+          "minimum": 1.496631757978906,
+          "maximum": 1.5169489155087568,
+          "standard_deviation": 0.0033084964763548793
+        },
+        "maximum_from_mean_m": {
+          "median": 0.017109242043923424,
+          "minimum": 0.004787727047724014,
+          "maximum": 0.1414014189160296,
+          "standard_deviation": 0.053241900422747054
+        },
+        "pairwise_spread_m": {
+          "median": 0.03152871493787316,
+          "minimum": 0.009449666690120019,
+          "maximum": 0.19890981060913382,
+          "standard_deviation": 0.07379165013162041
+        },
+        "retained_tag_count": 240
+      },
+      "normal_only": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.0605228986705768,
+          "minimum": 1.0524190006589795,
+          "maximum": 1.06750720231479,
+          "standard_deviation": 0.0033594908951823724
+        },
+        "height_m": {
+          "median": 1.5008900030846792,
+          "minimum": 1.4954115375494936,
+          "maximum": 1.506302833472019,
+          "standard_deviation": 0.0026081965725089197
+        },
+        "maximum_from_mean_m": {
+          "median": 0.011557656002823838,
+          "minimum": 0.0018244813822440576,
+          "maximum": 0.02614074529864286,
+          "standard_deviation": 0.0056994443543121436
+        },
+        "pairwise_spread_m": {
+          "median": 0.021332647720686562,
+          "minimum": 0.003601929748359041,
+          "maximum": 0.045288090670340994,
+          "standard_deviation": 0.0091582541449242
+        },
+        "retained_tag_count": 214
+      },
+      "scorable": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.0605228986705768,
+          "minimum": 1.0524190006589795,
+          "maximum": 1.06750720231479,
+          "standard_deviation": 0.0033594908951823724
+        },
+        "height_m": {
+          "median": 1.5008900030846792,
+          "minimum": 1.4954115375494936,
+          "maximum": 1.506302833472019,
+          "standard_deviation": 0.0026081965725089197
+        },
+        "maximum_from_mean_m": {
+          "median": 0.011557656002823838,
+          "minimum": 0.0018244813822440576,
+          "maximum": 0.02614074529864286,
+          "standard_deviation": 0.0056994443543121436
+        },
+        "pairwise_spread_m": {
+          "median": 0.021332647720686562,
+          "minimum": 0.003601929748359041,
+          "maximum": 0.045288090670340994,
+          "standard_deviation": 0.0091582541449242
+        },
+        "retained_tag_count": 214
+      }
+    },
+    "left15": {
+      "frame_count": 60,
+      "normal_tilt_deg": {
+        "median": 28.788483479330544,
+        "minimum": 27.095578536889267,
+        "maximum": 67.78246228334997,
+        "standard_deviation": 5.6837699244981215
+      },
+      "raw": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 55,
+        "range_m": {
+          "median": 1.0553501088274795,
+          "minimum": 1.0458492766994965,
+          "maximum": 1.1282758303278617,
+          "standard_deviation": 0.014293061938591022
+        },
+        "height_m": {
+          "median": 1.5080167722172293,
+          "minimum": 1.500369700895207,
+          "maximum": 1.5243538418177913,
+          "standard_deviation": 0.004455147282335024
+        },
+        "maximum_from_mean_m": {
+          "median": 0.012572587301217204,
+          "minimum": 0.004802768899752219,
+          "maximum": 0.12475764984054956,
+          "standard_deviation": 0.030684873913488363
+        },
+        "pairwise_spread_m": {
+          "median": 0.019832219858547724,
+          "minimum": 0.0076984454955851015,
+          "maximum": 0.1686622633785193,
+          "standard_deviation": 0.043599275953709125
+        },
+        "retained_tag_count": 240
+      },
+      "normal_only": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.0547389759097343,
+          "minimum": 1.0458492766994965,
+          "maximum": 1.0609376015961305,
+          "standard_deviation": 0.0031963969105535473
+        },
+        "height_m": {
+          "median": 1.507456428090245,
+          "minimum": 1.500369700895207,
+          "maximum": 1.5134317765437202,
+          "standard_deviation": 0.0026983451903881506
+        },
+        "maximum_from_mean_m": {
+          "median": 0.010573915014027688,
+          "minimum": 0.0023436886963449544,
+          "maximum": 0.031227788840245452,
+          "standard_deviation": 0.005243800315031996
+        },
+        "pairwise_spread_m": {
+          "median": 0.017552905013984148,
+          "minimum": 0.003998979524224294,
+          "maximum": 0.047008299797311644,
+          "standard_deviation": 0.008095708053829573
+        },
+        "retained_tag_count": 233
+      },
+      "scorable": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.0547389759097343,
+          "minimum": 1.0458492766994965,
+          "maximum": 1.0609376015961305,
+          "standard_deviation": 0.0031963969105535473
+        },
+        "height_m": {
+          "median": 1.507456428090245,
+          "minimum": 1.500369700895207,
+          "maximum": 1.5134317765437202,
+          "standard_deviation": 0.0026983451903881506
+        },
+        "maximum_from_mean_m": {
+          "median": 0.010573915014027688,
+          "minimum": 0.0023436886963449544,
+          "maximum": 0.031227788840245452,
+          "standard_deviation": 0.005243800315031996
+        },
+        "pairwise_spread_m": {
+          "median": 0.017552905013984148,
+          "minimum": 0.003998979524224294,
+          "maximum": 0.047008299797311644,
+          "standard_deviation": 0.008095708053829573
+        },
+        "retained_tag_count": 233
+      }
+    },
+    "right15": {
+      "frame_count": 60,
+      "normal_tilt_deg": {
+        "median": 29.532450723461544,
+        "minimum": 26.83515835577093,
+        "maximum": 69.98506885289903,
+        "standard_deviation": 10.88639998609258
+      },
+      "raw": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 44,
+        "range_m": {
+          "median": 1.0863012716632974,
+          "minimum": 1.0769077184548526,
+          "maximum": 1.1609090443212227,
+          "standard_deviation": 0.021621468179562654
+        },
+        "height_m": {
+          "median": 1.4947602991862636,
+          "minimum": 1.4889186137624957,
+          "maximum": 1.5035790703592473,
+          "standard_deviation": 0.0031371625517357363
+        },
+        "maximum_from_mean_m": {
+          "median": 0.023836737590995485,
+          "minimum": 0.0038496449760171084,
+          "maximum": 0.13433552494059386,
+          "standard_deviation": 0.048417346434822414
+        },
+        "pairwise_spread_m": {
+          "median": 0.04016064392067581,
+          "minimum": 0.006930570342178095,
+          "maximum": 0.18696416912113542,
+          "standard_deviation": 0.0679218328539163
+        },
+        "retained_tag_count": 240
+      },
+      "normal_only": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.0818318929038635,
+          "minimum": 1.0705503704118093,
+          "maximum": 1.091486788897224,
+          "standard_deviation": 0.004287441136398292
+        },
+        "height_m": {
+          "median": 1.4929103792136575,
+          "minimum": 1.483231343226004,
+          "maximum": 1.4994290949041418,
+          "standard_deviation": 0.003302073572209449
+        },
+        "maximum_from_mean_m": {
+          "median": 0.01528684821688359,
+          "minimum": 0.0038496449760171084,
+          "maximum": 0.03266914545085072,
+          "standard_deviation": 0.007949374589704766
+        },
+        "pairwise_spread_m": {
+          "median": 0.025942987374257688,
+          "minimum": 0.006916216101355719,
+          "maximum": 0.05902046264554172,
+          "standard_deviation": 0.01300056393167723
+        },
+        "retained_tag_count": 218
+      },
+      "scorable": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.0818318929038635,
+          "minimum": 1.0705503704118093,
+          "maximum": 1.091486788897224,
+          "standard_deviation": 0.004287441136398292
+        },
+        "height_m": {
+          "median": 1.4929103792136575,
+          "minimum": 1.483231343226004,
+          "maximum": 1.4994290949041418,
+          "standard_deviation": 0.003302073572209449
+        },
+        "maximum_from_mean_m": {
+          "median": 0.01528684821688359,
+          "minimum": 0.0038496449760171084,
+          "maximum": 0.03266914545085072,
+          "standard_deviation": 0.007949374589704766
+        },
+        "pairwise_spread_m": {
+          "median": 0.025942987374257688,
+          "minimum": 0.006916216101355719,
+          "maximum": 0.05902046264554172,
+          "standard_deviation": 0.01300056393167723
+        },
+        "retained_tag_count": 218
+      }
+    },
+    "right10": {
+      "frame_count": 60,
+      "normal_tilt_deg": {
+        "median": 67.87550116590319,
+        "minimum": 27.137410351184872,
+        "maximum": 71.69622164167107,
+        "standard_deviation": 19.445468995812707
+      },
+      "raw": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 34,
+        "range_m": {
+          "median": 1.1605455785202239,
+          "minimum": 1.1173617490992656,
+          "maximum": 1.2014325050245145,
+          "standard_deviation": 0.022293668737547245
+        },
+        "height_m": {
+          "median": 1.5022834984609603,
+          "minimum": 1.4932195532843087,
+          "maximum": 1.5215806436457167,
+          "standard_deviation": 0.005598998872893533
+        },
+        "maximum_from_mean_m": {
+          "median": 0.09999590063180104,
+          "minimum": 0.08361005239115209,
+          "maximum": 0.14402947059936744,
+          "standard_deviation": 0.01293985883473105
+        },
+        "pairwise_spread_m": {
+          "median": 0.1742114042159406,
+          "minimum": 0.14644450166756645,
+          "maximum": 0.22009063433331558,
+          "standard_deviation": 0.013987837369399101
+        },
+        "retained_tag_count": 240
+      },
+      "normal_only": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 34,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.0783046558601392,
+          "minimum": 1.0545434594423808,
+          "maximum": 1.1004865144261193,
+          "standard_deviation": 0.008784385984428326
+        },
+        "height_m": {
+          "median": 1.4965227702512913,
+          "minimum": 1.4783228061610905,
+          "maximum": 1.513370539973038,
+          "standard_deviation": 0.007031677204096567
+        },
+        "maximum_from_mean_m": {
+          "median": 0.0025813303091434345,
+          "minimum": 0.0,
+          "maximum": 0.03377325536099698,
+          "standard_deviation": 0.007988575439413738
+        },
+        "pairwise_spread_m": {
+          "median": 0.005162660618286863,
+          "minimum": 0.0,
+          "maximum": 0.06754651072199373,
+          "standard_deviation": 0.015927422745133677
+        },
+        "retained_tag_count": 95
+      },
+      "scorable": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 34,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.0783046558601392,
+          "minimum": 1.0545434594423808,
+          "maximum": 1.1004865144261193,
+          "standard_deviation": 0.008784385984428326
+        },
+        "height_m": {
+          "median": 1.4965227702512913,
+          "minimum": 1.4783228061610905,
+          "maximum": 1.513370539973038,
+          "standard_deviation": 0.007031677204096567
+        },
+        "maximum_from_mean_m": {
+          "median": 0.0025813303091434345,
+          "minimum": 0.0,
+          "maximum": 0.03377325536099698,
+          "standard_deviation": 0.007988575439413738
+        },
+        "pairwise_spread_m": {
+          "median": 0.005162660618286863,
+          "minimum": 0.0,
+          "maximum": 0.06754651072199373,
+          "standard_deviation": 0.015927422745133677
+        },
+        "retained_tag_count": 95
+      }
+    },
+    "left10": {
+      "frame_count": 60,
+      "normal_tilt_deg": {
+        "median": 29.29623083449588,
+        "minimum": 26.96465345152252,
+        "maximum": 70.38866510775013,
+        "standard_deviation": 13.39482278328776
+      },
+      "raw": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 32,
+        "range_m": {
+          "median": 1.062287843713995,
+          "minimum": 1.0496881166761507,
+          "maximum": 1.1442248056617972,
+          "standard_deviation": 0.026177959795602772
+        },
+        "height_m": {
+          "median": 1.5049799114818418,
+          "minimum": 1.496696978206353,
+          "maximum": 1.5170395943555048,
+          "standard_deviation": 0.00498994524592806
+        },
+        "maximum_from_mean_m": {
+          "median": 0.02443955706543212,
+          "minimum": 0.003347245108790344,
+          "maximum": 0.14757296802016262,
+          "standard_deviation": 0.05604553871510675
+        },
+        "pairwise_spread_m": {
+          "median": 0.03599248591013648,
+          "minimum": 0.006338097263174401,
+          "maximum": 0.2073323226373261,
+          "standard_deviation": 0.07936906636972013
+        },
+        "retained_tag_count": 240
+      },
+      "normal_only": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.056789173600602,
+          "minimum": 1.0438593380801204,
+          "maximum": 1.0635080041013336,
+          "standard_deviation": 0.003929274193410106
+        },
+        "height_m": {
+          "median": 1.503123751792395,
+          "minimum": 1.492090919801113,
+          "maximum": 1.5080778646007582,
+          "standard_deviation": 0.0034623221432424013
+        },
+        "maximum_from_mean_m": {
+          "median": 0.010326202980349912,
+          "minimum": 0.0009954040343743877,
+          "maximum": 0.02450951930838465,
+          "standard_deviation": 0.0046831765513164
+        },
+        "pairwise_spread_m": {
+          "median": 0.017770002966423153,
+          "minimum": 0.0019908080687487755,
+          "maximum": 0.03640509961841791,
+          "standard_deviation": 0.007588566597789336
+        },
+        "retained_tag_count": 207
+      },
+      "scorable": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.056789173600602,
+          "minimum": 1.0438593380801204,
+          "maximum": 1.0635080041013336,
+          "standard_deviation": 0.003929274193410106
+        },
+        "height_m": {
+          "median": 1.503123751792395,
+          "minimum": 1.492090919801113,
+          "maximum": 1.5080778646007582,
+          "standard_deviation": 0.0034623221432424013
+        },
+        "maximum_from_mean_m": {
+          "median": 0.010326202980349912,
+          "minimum": 0.0009954040343743877,
+          "maximum": 0.02450951930838465,
+          "standard_deviation": 0.0046831765513164
+        },
+        "pairwise_spread_m": {
+          "median": 0.017770002966423153,
+          "minimum": 0.0019908080687487755,
+          "maximum": 0.03640509961841791,
+          "standard_deviation": 0.007588566597789336
+        },
+        "retained_tag_count": 207
+      }
+    },
+    "centre": {
+      "frame_count": 60,
+      "normal_tilt_deg": {
+        "median": 29.448411509763993,
+        "minimum": 26.09825264813101,
+        "maximum": 70.98636005460638,
+        "standard_deviation": 16.02953608710811
+      },
+      "raw": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 17,
+        "range_m": {
+          "median": 1.107882383684657,
+          "minimum": 1.055157453037245,
+          "maximum": 1.15283591385506,
+          "standard_deviation": 0.02649107446286511
+        },
+        "height_m": {
+          "median": 1.5047644875249293,
+          "minimum": 1.4914558753740288,
+          "maximum": 1.511299687757096,
+          "standard_deviation": 0.005440274990187195
+        },
+        "maximum_from_mean_m": {
+          "median": 0.14238252711942068,
+          "minimum": 0.0086653825054524,
+          "maximum": 0.15532448115430247,
+          "standard_deviation": 0.056299264255987407
+        },
+        "pairwise_spread_m": {
+          "median": 0.20401855868246865,
+          "minimum": 0.01601440701578312,
+          "maximum": 0.21770813084487922,
+          "standard_deviation": 0.07876947138571991
+        },
+        "retained_tag_count": 240
+      },
+      "normal_only": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.0636552203161052,
+          "minimum": 1.0548267062796886,
+          "maximum": 1.0720466238068798,
+          "standard_deviation": 0.003956271925595846
+        },
+        "height_m": {
+          "median": 1.4970989940036763,
+          "minimum": 1.489993978594338,
+          "maximum": 1.5043800131434593,
+          "standard_deviation": 0.0031006638568512558
+        },
+        "maximum_from_mean_m": {
+          "median": 0.01711586316557971,
+          "minimum": 0.007054645416518867,
+          "maximum": 0.03645336252172927,
+          "standard_deviation": 0.005796013426232343
+        },
+        "pairwise_spread_m": {
+          "median": 0.029615042242873202,
+          "minimum": 0.010737905612836328,
+          "maximum": 0.05395919348768748,
+          "standard_deviation": 0.009099635097730133
+        },
+        "retained_tag_count": 192
+      },
+      "scorable": {
+        "frames_with_at_least_one_tag": 60,
+        "frames_with_two_or_more_tags": 60,
+        "consensus_frames": 60,
+        "range_m": {
+          "median": 1.0636552203161052,
+          "minimum": 1.0548267062796886,
+          "maximum": 1.0720466238068798,
+          "standard_deviation": 0.003956271925595846
+        },
+        "height_m": {
+          "median": 1.4970989940036763,
+          "minimum": 1.489993978594338,
+          "maximum": 1.5043800131434593,
+          "standard_deviation": 0.0031006638568512558
+        },
+        "maximum_from_mean_m": {
+          "median": 0.01711586316557971,
+          "minimum": 0.007054645416518867,
+          "maximum": 0.03645336252172927,
+          "standard_deviation": 0.005796013426232343
+        },
+        "pairwise_spread_m": {
+          "median": 0.029615042242873202,
+          "minimum": 0.010737905612836328,
+          "maximum": 0.05395919348768748,
+          "standard_deviation": 0.009099635097730133
+        },
+        "retained_tag_count": 192
+      }
+    }
+  },
+  "limits": [
+    "This is an analysis-only physical orientation prior, not a validated production calibration.",
+    "The high CELL bottom is nominally30deg above horizontal and tagYpositive points from front towardfieldcentre. A normal-tilt check alone cannot distinguish highfromlowCELL; signedtagYgravitycomponentisrequired.",
+    "The prior assumes a level chassis and confirmed camera mount. Chassis pitch/roll during driving must be compensated or bounded.",
+    "Rejects inconsistent pose solutions; does not recover an alternate solution and can reduce tag count."
+  ],
+  "all_positions": {
+    "raw": {
+      "frames_with_at_least_one_tag": 360,
+      "frames_with_two_or_more_tags": 360,
+      "consensus_frames": 218,
+      "range_m": {
+        "median": 1.0907309003311778,
+        "minimum": 1.0458492766994965,
+        "maximum": 1.2014325050245145,
+        "standard_deviation": 0.04249115587381276
+      },
+      "height_m": {
+        "median": 1.5029878347369579,
+        "minimum": 1.4889186137624957,
+        "maximum": 1.5243538418177913,
+        "standard_deviation": 0.006123909782369465
+      },
+      "maximum_from_mean_m": {
+        "median": 0.08422123097216211,
+        "minimum": 0.003347245108790344,
+        "maximum": 0.15532448115430247,
+        "standard_deviation": 0.05441036182390126
+      },
+      "pairwise_spread_m": {
+        "median": 0.14776031416854424,
+        "minimum": 0.006338097263174401,
+        "maximum": 0.22009063433331558,
+        "standard_deviation": 0.07978757844494436
+      },
+      "retained_tag_count": 1440
+    },
+    "normal_only": {
+      "frames_with_at_least_one_tag": 360,
+      "frames_with_two_or_more_tags": 334,
+      "consensus_frames": 360,
+      "range_m": {
+        "median": 1.0616808715160322,
+        "minimum": 1.0438593380801204,
+        "maximum": 1.1004865144261193,
+        "standard_deviation": 0.011817762140238636
+      },
+      "height_m": {
+        "median": 1.4995402496514139,
+        "minimum": 1.4783228061610905,
+        "maximum": 1.5134317765437202,
+        "standard_deviation": 0.0061637018205652
+      },
+      "maximum_from_mean_m": {
+        "median": 0.011983071579129888,
+        "minimum": 0.0,
+        "maximum": 0.03645336252172927,
+        "standard_deviation": 0.007356502665528267
+      },
+      "pairwise_spread_m": {
+        "median": 0.020871864743453324,
+        "minimum": 0.0,
+        "maximum": 0.06754651072199373,
+        "standard_deviation": 0.012385885575360835
+      },
+      "retained_tag_count": 1159
+    },
+    "scorable": {
+      "frames_with_at_least_one_tag": 360,
+      "frames_with_two_or_more_tags": 334,
+      "consensus_frames": 360,
+      "range_m": {
+        "median": 1.0616808715160322,
+        "minimum": 1.0438593380801204,
+        "maximum": 1.1004865144261193,
+        "standard_deviation": 0.011817762140238636
+      },
+      "height_m": {
+        "median": 1.4995402496514139,
+        "minimum": 1.4783228061610905,
+        "maximum": 1.5134317765437202,
+        "standard_deviation": 0.0061637018205652
+      },
+      "maximum_from_mean_m": {
+        "median": 0.011983071579129888,
+        "minimum": 0.0,
+        "maximum": 0.03645336252172927,
+        "standard_deviation": 0.007356502665528267
+      },
+      "pairwise_spread_m": {
+        "median": 0.020871864743453324,
+        "minimum": 0.0,
+        "maximum": 0.06754651072199373,
+        "standard_deviation": 0.012385885575360835
+      },
+      "retained_tag_count": 1159
+    }
+  },
+  "positive_rx": {
+    "count": 1160,
+    "normal_tilt_deg": {
+      "median": 29.051657622303203,
+      "minimum": 26.09825264813101,
+      "maximum": 45.18029508782552,
+      "standard_deviation": 1.3228706601898965
+    },
+    "tag_y_elevation_deg": {
+      "median": -28.968297279215932,
+      "minimum": -44.77921307473234,
+      "maximum": -26.085444851912914,
+      "standard_deviation": 1.323281561580742
+    },
+    "normal_retained": 1159,
+    "scorable_retained": 1159
+  },
+  "negative_rx": {
+    "count": 280,
+    "normal_tilt_deg": {
+      "median": 68.83954943891743,
+      "minimum": 47.33220555389203,
+      "maximum": 71.69622164167107,
+      "standard_deviation": 2.92324679792023
+    },
+    "tag_y_elevation_deg": {
+      "median": -67.6371660578521,
+      "minimum": -70.88570617263008,
+      "maximum": -47.32988737148991,
+      "standard_deviation": 2.928423596124023
+    },
+    "normal_retained": 0,
+    "scorable_retained": 0
+  }
+}

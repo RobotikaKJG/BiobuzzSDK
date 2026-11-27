@@ -55,6 +55,10 @@ public class EdgeDetection {
         return fallingG1(control);
     }
 
+    public boolean held(GamepadIndexValues control) {
+        return currentGamepad1Index.getControl(control);
+    }
+
     public boolean risingG1(GamepadIndexValues control) {
         return Boolean.TRUE.equals(risingEdgesG1.getOrDefault(control, false));
     }

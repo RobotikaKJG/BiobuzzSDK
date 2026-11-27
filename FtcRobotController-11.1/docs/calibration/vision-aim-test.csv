@@ -1,0 +1,12 @@
+event,monotonic_ns,capture_ns,camera_timestamp,valid,tags,range_cm,height_cm,bearing_deg,disagreement_cm,servo,observed_travel_deg,degrees_per_servo_unit,time95_sec,effective_deg_sec,final_spread_deg,row_reference_valid,row_bearing_deg,preview_status
+aim,3952761595555,3952729239758,3236522.104366,true,3,104.6186,147.6218,6.4864,1.6157,0.511947,NaN,NaN,NaN,NaN,NaN,true,6.006127,Unconfirmed preview only; no shot permission
+aim,3953563589427,3953528836000,3237330.582143,true,3,106.2475,148.8315,5.6777,3.7295,0.516399,NaN,NaN,NaN,NaN,NaN,true,4.811507,Unconfirmed preview only; no shot permission
+aim,3954389577551,3954354968771,3238148.819439,true,2,107.8760,150.1277,2.6258,2.9345,0.520851,NaN,NaN,NaN,NaN,NaN,true,2.507779,Unconfirmed preview only; no shot permission
+aim,3955203622800,3955167066133,3238972.204661,true,4,105.7040,149.3103,0.7873,2.4347,0.520851,NaN,NaN,NaN,NaN,NaN,true,0.190348,Unconfirmed preview only; no shot permission
+aim,3956023050757,3955986018514,3239785.969642,true,4,106.1369,149.7114,0.7372,2.6027,0.520851,NaN,NaN,NaN,NaN,NaN,true,0.179576,Unconfirmed preview only; no shot permission
+aim,3956843438298,3956806681168,3240611.428012,true,4,106.8441,150.2005,0.7027,1.8088,0.520851,NaN,NaN,NaN,NaN,NaN,true,0.136045,Unconfirmed preview only; no shot permission
+aim,3957645972045,3957601658933,3241402.233826,true,4,106.7655,150.1881,0.7467,2.6903,0.520851,NaN,NaN,NaN,NaN,NaN,true,0.137025,Unconfirmed preview only; no shot permission
+aim,3958463924461,3958425519608,3242233.888622,true,4,106.4729,149.8164,0.7338,1.6696,0.520851,NaN,NaN,NaN,NaN,NaN,true,0.131118,Unconfirmed preview only; no shot permission
+aim,3959279508543,3959249494876,3243048.178418,true,3,105.6312,149.1549,0.7025,1.6979,0.520851,NaN,NaN,NaN,NaN,NaN,true,0.148731,Unconfirmed preview only; no shot permission
+aim,3960099736542,3960066978356,3243865.559732,true,4,106.1929,149.6535,0.6066,1.8133,0.520851,NaN,NaN,NaN,NaN,NaN,true,0.118053,Unconfirmed preview only; no shot permission
+aim,3960916020041,3960876486744,3244674.930213,true,4,106.3778,149.8466,0.7258,1.5366,0.520851,NaN,NaN,NaN,NaN,NaN,true,0.126496,Unconfirmed preview only; no shot permission

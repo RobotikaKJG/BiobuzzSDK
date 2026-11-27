@@ -6,11 +6,13 @@ import org.firstinspires.ftc.teamcode.HardwareInterface.Sensor.SensorControl;
 import org.firstinspires.ftc.teamcode.Main.GlobalVariables;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeConstants;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake.OuttakeStates;
+import org.firstinspires.ftc.teamcode.Subsystems.Outtake.AutomaticShoot.AutomaticShootController;
 
 public class OuttakeMotorControl {
     private final MotorControl motorControl;
     private final SensorControl sensorControl;
-    private OuttakeMotorStates prevMotorStates = OuttakeMotorStates.idle;
+    private final AutomaticShootController automaticShoot;
+    private OuttakeMotorStates prevMotorStates;
 
     /** Last commanded close-mode ticks/s (kept across invalid distance samples). */
     private double speed = OuttakeConstants.closeCalTicks;
@@ -20,15 +22,29 @@ public class OuttakeMotorControl {
     private boolean recoveringFullPower = false;
 
     public OuttakeMotorControl(MotorControl motorControl, SensorControl sensorControl) {
+        this(motorControl, sensorControl, null);
+    }
+
+    public OuttakeMotorControl(MotorControl motorControl, SensorControl sensorControl,
+                               AutomaticShootController automaticShoot) {
         this.motorControl = motorControl;
         this.sensorControl = sensorControl;
+        this.automaticShoot = automaticShoot;
     }
 
     public void update() {
+        if (automaticShoot != null && automaticShoot.isAutomaticMode()) {
+            double ticks = automaticShoot.getCommandedRpm()
+                    * MotorConstants.OUTTAKE_TICKS_PER_REVOLUTION / 60.0;
+            GlobalVariables.outtakeTargetSpeed = ticks;
+            motorControl.setMotorRPM(MotorConstants.outtake, ticks);
+            return;
+        }
         if (OuttakeStates.getMotorState() != prevMotorStates) {
             updateStates();
             prevMotorStates = OuttakeStates.getMotorState();
-        } else if (OuttakeStates.getMotorState() == OuttakeMotorStates.forwardClose
+        } else if (OuttakeStates.getMotorState() == OuttakeMotorStates.autonomous
+                || OuttakeStates.getMotorState() == OuttakeMotorStates.forwardClose
                 || OuttakeStates.getMotorState() == OuttakeMotorStates.forwardStart
                 || OuttakeStates.getMotorState() == OuttakeMotorStates.forwardFar) {
             updateStates();
@@ -38,30 +54,21 @@ public class OuttakeMotorControl {
     public void updateStates() {
         switch (OuttakeStates.getMotorState()) {
             case autonomous:
-                motorControl.setMotorRPM(
-                        MotorConstants.outtake,
-                        OuttakeConstants.outtakeSpeedFar - 100 + GlobalVariables.rpmOffset);
-                break;
             case forwardStart:
-                motorControl.setMotorRPM(
-                        MotorConstants.outtake, OuttakeConstants.outtakeSpeedClose + GlobalVariables.rpmOffset);
-                break;
             case forwardFar:
-                motorControl.setMotorRPM(
-                        MotorConstants.outtake,
-                        OuttakeConstants.outtakeSpeedFar + GlobalVariables.rpmOffset);
-                break;
             case forwardClose:
-//                calculateSpeed();
-//                setMotorPowerControl(speed);
-                motorControl.setMotorRPM(
-                        MotorConstants.outtake, 1505 + GlobalVariables.rpmOffset);
+                double targetVelocity = OuttakeConstants.outtakeRpm
+                        * MotorConstants.OUTTAKE_TICKS_PER_REVOLUTION / 60.0;
+                GlobalVariables.outtakeTargetSpeed = targetVelocity;
+                motorControl.setMotorRPM(MotorConstants.outtake, targetVelocity);
                 break;
             case backward:
+                GlobalVariables.outtakeTargetSpeed = 0;
                 motorControl.setMotorSpeed(MotorConstants.outtake, -0.5);
                 break;
             case idle:
                 recoveringFullPower = false;
+                GlobalVariables.outtakeTargetSpeed = 0;
                 motorControl.setMotorRPM(MotorConstants.outtake, 0);
                 break;
         }

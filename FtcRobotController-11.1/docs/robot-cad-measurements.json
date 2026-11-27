@@ -1,0 +1,172 @@
+{
+  "source": {
+    "assembly_url": "https://cad.onshape.com/documents/628efb6cccddaf33263c38f5/w/38c90fe1c623bf93d820df88/e/2ed8916bdee5c99f2bc79430",
+    "filename": "Simplic1ty.step",
+    "byte_count": 156372589,
+    "sha256": "657faa8f6980650f0c516ade775e88f5c27f4d9ec04d0897a9ddc36da6022f61",
+    "root_product_definition": 2175264,
+    "length_unit": "metre",
+    "length_unit_entity": 2174040,
+    "model_tolerance_mm": 0.02,
+    "tolerance_entity": 2173962,
+    "export_timestamp_utc": "2026-11-16T16:14:29Z"
+  },
+  "method": "Independent raw STEP assembly transforms and analytic circle/cylinder axes; no CAD kernel.",
+  "assembly_occurrences": 941,
+  "representation_transform_mismatches": 0,
+  "coordinate_convention": {
+    "robot_forward": "CAD -Y (intake)",
+    "robot_left": "CAD +X",
+    "robot_up": "CAD +Z"
+  },
+  "turret_axis": {
+    "part_name": "Spur gear (130 teeth)",
+    "occurrence_path": [
+      16370,
+      16366
+    ],
+    "product_definition": 2175470,
+    "point_mm": [
+      -268.922090530393,
+      329.80892545009397,
+      721.3677329117601
+    ],
+    "unit_direction": [
+      -8.24258004948281e-16,
+      -5.82484033491107e-15,
+      1.0
+    ],
+    "analytic_evidence": {
+      "circle_entity": 183186,
+      "axis_placement_entity": 1045873,
+      "radius_mm": 66.0,
+      "local_center_xy_mm": [
+        0,
+        0
+      ]
+    }
+  },
+  "modeled_drive_wheel_centers": [
+    {
+      "part_name": "Wheel Core",
+      "occurrence_path": [
+        16493,
+        16492,
+        16461
+      ],
+      "product_definition": 2175491,
+      "center_mm": [
+        -399.112090530415,
+        424.696416743365,
+        585.5932765803859
+      ],
+      "unit_axis": [
+        -1.0,
+        1.51711545830651e-27,
+        3.40920318606709e-27
+      ]
+    },
+    {
+      "part_name": "Wheel Core",
+      "occurrence_path": [
+        16655,
+        16654,
+        16540
+      ],
+      "product_definition": 2175491,
+      "center_mm": [
+        -399.112090530405,
+        229.353362816665,
+        585.5932800603581
+      ],
+      "unit_axis": [
+        -1.0,
+        -5.54569217939194e-28,
+        4.79861643866068e-28
+      ]
+    }
+  ],
+  "drive_wheel_analytic_evidence": {
+    "cylindrical_surface_entity": 862421,
+    "radius_mm": 24.5,
+    "local_axis": "Y through origin; symmetric end circles at Y=-6 and +6 mm"
+  },
+  "chassis_symmetry_evidence": {
+    "part_name": "Part 9",
+    "product_definition": 2175327,
+    "occurrence_paths": [
+      [
+        15904
+      ],
+      [
+        16097
+      ]
+    ],
+    "world_origins_mm": [
+      [
+        -268.922090530395,
+        174.253362816665,
+        541.593280060358
+      ],
+      [
+        -528.922090530405,
+        174.253362816665,
+        541.593280060358
+      ]
+    ],
+    "local_symmetry_center_x_mm": 130.0,
+    "wheel_clearance_radius_mm": 55.0,
+    "circle_entities": [
+      161362,
+      161363,
+      161365
+    ],
+    "cad_x_midplane_mm": -268.92209053039994
+  },
+  "wheel_chassis_reference_center_mm": [
+    -268.92209053039994,
+    327.024889780015,
+    585.5932783203721
+  ],
+  "pivot_from_wheel_chassis_center_forward_left_mm": [
+    -2.7840356700789926,
+    6.934897101018578e-12
+  ],
+  "odometry_pods": {
+    "forward_pod": {
+      "occurrence_path": [
+        16330,
+        16298
+      ],
+      "axle_constant_cad_x_mm": -145.42209053039517
+    },
+    "strafe_pod": {
+      "occurrence_path": [
+        16532,
+        16526
+      ],
+      "axle_constant_cad_y_mm": 327.0248885179278
+    },
+    "analytic_circle_entity": 858448,
+    "configured_forward_pod_left_mm": 123.6,
+    "configured_strafe_pod_forward_mm": 0.0,
+    "configured_localizer_origin_cad_xy_mm": [
+      -269.0220905303952,
+      327.0248885179278
+    ]
+  },
+  "pivot_from_configured_localizer_origin_forward_left_mm": [
+    -2.7840369321661456,
+    0.10000000000218279
+  ],
+  "recommended_rounded_camera_pivot_forward_left_cm": [
+    -0.2784,
+    0.01
+  ],
+  "limits": [
+    "Only two named mecanum wheel cores are present, both on CAD -X side. Chassis lateral midplane uses symmetric mount geometry, not four actual wheel centers.",
+    "Model tolerance is 0.02 mm. Exported numerical precision does not establish physical build accuracy.",
+    "Localizer result assumes current forwardPodY=123.6 mm and strafePodX=0 mm; changes to those offsets require recomputation.",
+    "Loose spare outtake assembly rooted at occurrence [16241] and the obsolete CAD camera mounting are excluded."
+  ]
+}
